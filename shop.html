@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Luxury Ready-to-Wear &amp; Bespoke Collections | Addis Luxury</title>
-    <meta name="description" content="Shop luxury custom garments, tailored suits, evening gowns, and Ethiopian heritage apparel from Addis Luxury with worldwide courier delivery.">
+    <title>The Shop | ADISS &mdash; Own The Essence</title>
+    <meta name="description" content="Discover considered ADISS pieces: quiet tailoring, contemporary craft, and the enduring Heritage Line.">
 
     <link rel="canonical" href="https://www.addisluxury.com/shop.html">
 
-    <meta property="og:title" content="Luxury Ready-to-Wear &amp; Bespoke Collections | Addis Luxury">
-    <meta property="og:description" content="Shop luxury custom garments, tailored suits, evening gowns, and Ethiopian heritage apparel from Addis Luxury with worldwide courier delivery.">
+    <meta property="og:title" content="The Shop | ADISS &mdash; Own The Essence">
+    <meta property="og:description" content="Discover considered ADISS pieces: quiet tailoring, contemporary craft, and the enduring Heritage Line.">
     <meta property="og:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
     <meta property="og:url" content="https://www.addisluxury.com/shop.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Addis Luxury">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Luxury Ready-to-Wear &amp; Bespoke Collections | Addis Luxury">
-    <meta name="twitter:description" content="Shop luxury custom garments, tailored suits, evening gowns, and Ethiopian heritage apparel from Addis Luxury with worldwide courier delivery.">
+    <meta name="twitter:title" content="The Shop | ADISS &mdash; Own The Essence">
+    <meta name="twitter:description" content="Discover considered ADISS pieces: quiet tailoring, contemporary craft, and the enduring Heritage Line.">
     <meta name="twitter:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
@@ -35,6 +35,8 @@
 
     <noscript><style>.ab-preloader{display:none!important}body.ab-preloading{overflow:auto!important}</style></noscript>
     <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/collections.css">
+    <link rel="stylesheet" href="css/shop-catalog.css">
 
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -77,16 +79,8 @@
     }
     </script>
 
-    <!-- ==================================================================
-         ADISS — THE COLLECTION (shop.html editorial redesign)
-         Scoped to .adx. Editorial overrides live in css/shop.css and layer
-         over css/styles.css. The #product-grid and .product-card hooks
-         (with data-category/size/price) are kept intact so js/main.js
-         continues to function unchanged.
-         ================================================================== -->
-
 </head>
-<body class="has-mobile-cta page-home ab-preloading">
+<body class="has-mobile-cta page-home cl-page shop-body ab-preloading">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Brand Preloader (onyx + ivory) -->
@@ -95,31 +89,35 @@
         <span class="ab-preloader__bar"></span>
     </div>
 
-<!-- Ultra-Minimal Navigation Header (ADISS) -->
-    <header class="site-header ad-header ad-solid" id="site-header">
-        <div class="header-container ad-header__grid">
-            <!-- Far Left: Minimal Menu Icon -->
-            <div class="header-zone-left ad-header__left">
-                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Toggle mobile menu" aria-expanded="false">
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                </button>
-            </div>
-
-            <!-- Center: Brand Logo -->
-            <div class="ad-header__center">
+<!-- ADISS Shop Header -->
+    <header class="site-header ad-header ad-solid cl-site-header" id="site-header">
+        <div class="header-container ad-header__grid cl-header__grid">
+            <div class="cl-header__brand">
                 <a href="index.html" class="site-logo ad-logo">ADISS</a>
             </div>
-
-            <!-- Right: Search + Profile -->
-            <div class="header-zone-right ad-header__right">
-                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search">
-                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <nav class="cl-header__nav" aria-label="Primary navigation">
+                <a class="cl-header__nav-link" href="index.html">Home</a>
+                <a class="cl-header__nav-link" href="products.html" aria-current="page">Collection</a>
+                <a class="cl-header__nav-link" href="shop.html">Atelier</a>
+                <a class="cl-header__nav-link" href="about.html">About</a>
+                <a class="cl-header__nav-link" href="account.html">Membership</a>
+            </nav>
+            <button type="button" class="nav-toggle-btn ad-nav-toggle cl-header__mobile-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <div class="header-zone-right ad-header__right cl-header__actions">
+                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search ADISS">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
                 </button>
-                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Client account">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.3-6.7 7.5-6.7s7.5 2.5 7.5 6.7"/></svg>
+                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Membership account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.2-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>
                 </a>
+                <button type="button" class="header-icon-btn ad-icon cart-trigger-btn" aria-label="Open shopping bag" aria-controls="cart-drawer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="cart-badge" aria-live="polite">0</span>
+                </button>
             </div>
         </div>
     </header>
@@ -134,14 +132,13 @@
         </div>
         <nav class="mobile-nav-list" aria-label="Menu">
             <a href="index.html" class="mobile-nav-link">Home</a>
-            <a href="shop.html" class="mobile-nav-link active">Shop</a>
-            <a href="products.html" class="mobile-nav-link">Collections</a>
-            <a href="about.html" class="mobile-nav-link">Our Story</a>
-            <a href="blog.html" class="mobile-nav-link">Journal</a>
-            <a href="account.html" class="mobile-nav-link">Client Account</a>
+            <a href="products.html" class="mobile-nav-link active" aria-current="page">Collection</a>
+            <a href="shop.html" class="mobile-nav-link">Atelier</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
+            <a href="account.html" class="mobile-nav-link">Membership</a>
         </nav>
         <div class="mobile-nav-bottom">
-            <a href="account.html" class="mobile-nav-footlink">Client Area</a>
+            <a href="account.html" class="mobile-nav-footlink">Member Access</a>
             <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
@@ -191,126 +188,194 @@
     <!-- =============================================================
          THE COLLECTION — editorial storefront
          ============================================================= -->
-    <main id="main-content" class="adx">
-
-        <!-- Intro -->
-        <section class="adx-intro" aria-labelledby="collection-title">
-            <div class="adx-shell">
-                <p class="adx-intro__brand">ADISS</p>
-                <h1 class="adx-intro__title" id="collection-title">The Collection</h1>
-                <p class="adx-intro__lede">Six pieces, made slowly and in limited number &mdash; for those who prefer to be understood rather than noticed.</p>
+    <main id="main-content" class="shop-page">
+        <section class="shop-hero" aria-labelledby="shop-hero-title">
+            <figure class="shop-hero__media">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=2200&amp;h=1500&amp;q=85" alt="ADISS editorial portrait in an architectural setting" fetchpriority="high" decoding="async">
+            </figure>
+            <div class="shop-hero__scrim" aria-hidden="true"></div>
+            <div class="shop-hero__inner">
+                <p class="shop-hero__eyebrow">The Shop</p>
+                <h1 class="shop-hero__title" id="shop-hero-title">Own The Essence</h1>
+                <p class="shop-hero__copy">Considered craftsmanship. Pieces shaped to be worn, kept, and understood.</p>
+                <a class="shop-hero__cta" href="#shop-catalog">Explore Collection <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
 
-        <!-- Collection: category navigation + grid -->
-        <section class="adx-collection" aria-label="The Collection">
+        <section class="shop-catalog" id="shop-catalog" aria-label="Shop the ADISS collection">
+            <div class="shop-toolbar">
+                <p class="shop-toolbar__count" id="shop-result-count" aria-live="polite">Showing 6 of 6 pieces</p>
+                <label class="shop-toolbar__sort" for="shop-sort">
+                    <span>Sort by</span>
+                    <select id="shop-sort">
+                        <option value="featured">Featured</option>
+                        <option value="name-asc">Name, A&ndash;Z</option>
+                        <option value="price-asc">Price, low to high</option>
+                        <option value="price-desc">Price, high to low</option>
+                    </select>
+                </label>
+            </div>
 
-            <!-- Pure-CSS category filter (no JavaScript required) -->
-            <input type="radio" name="adx-cat" id="adx-cat-all" class="adx-radio" checked>
-            <input type="radio" name="adx-cat" id="adx-cat-essentials" class="adx-radio">
-            <input type="radio" name="adx-cat" id="adx-cat-knitwear" class="adx-radio">
-            <input type="radio" name="adx-cat" id="adx-cat-outerwear" class="adx-radio">
+            <header id="shop-collection-context" hidden>
+                <p class="shop-collection-label" id="shop-collection-label"></p>
+                <h2 class="shop-collection-title" id="shop-collection-title"></h2>
+                <a class="shop-collection-all" href="shop.html">View all pieces <span aria-hidden="true">&rarr;</span></a>
+            </header>
 
-            <div class="adx-shell">
-                <nav class="adx-nav" aria-label="Collection categories">
-                    <label class="adx-nav__item" for="adx-cat-all">All</label>
-                    <label class="adx-nav__item" for="adx-cat-essentials">Essentials</label>
-                    <label class="adx-nav__item" for="adx-cat-knitwear">Knitwear</label>
-                    <label class="adx-nav__item" for="adx-cat-outerwear">Outerwear</label>
-                </nav>
+            <div class="shop-catalog__layout">
+                <details class="shop-filters" id="shop-filter-details">
+                    <summary class="shop-filters__summary">Refine your selection</summary>
+                    <div class="shop-filters__body" id="shop-filters">
+                        <h2 class="shop-filters__heading">Refine your selection</h2>
+                        <fieldset class="shop-filter-group">
+                            <legend>Category</legend>
+                            <div class="shop-filter-options">
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="category" value="Women's Couture"> Women's Couture</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="category" value="Men's Tailoring"> Men&rsquo;s Tailoring</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="category" value="Ethiopian Craft Line"> Ethiopian Craft Line</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="category" value="UAE Limited Edition"> UAE Limited Edition</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="category" value="Silk Accessories"> Silk Accessories</label>
+                            </div>
+                        </fieldset>
 
-                <div class="adx-grid product-grid" id="product-grid">
+                        <fieldset class="shop-filter-group">
+                            <legend>Size</legend>
+                            <div class="shop-filter-options shop-filter-options--sizes">
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="XS">XS</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="S">S</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="M">M</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="L">L</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="38R">38R</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="40R">40R</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="42R">42R</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="44R">44R</label>
+                                <label class="shop-filter-option"><input type="checkbox" data-filter-group="size" value="One-Size">One Size</label>
+                            </div>
+                        </fieldset>
 
-                    <!-- 001 -->
-                    <article class="product-card adx-card fade-in" data-collection="outerwear" data-category="Women's Couture" data-size="M" data-price="2850">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-01.jpg" alt="The Empress Kemis Evening Gown" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 001</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=empress-kemis-gown">The Empress Kemis Evening Gown</a></h3>
-                            <span class="adx-card__price" data-price-usd="2850">$2,850</span>
-                        </div>
-                    </article>
+                        <fieldset class="shop-filter-group">
+                            <legend>Colour</legend>
+                            <div class="shop-filter-options shop-filter-options--colors">
+                                <label class="shop-filter-color"><input type="checkbox" data-filter-group="color" value="ivory"><span class="shop-filter-color__swatch shop-filter-color__swatch--ivory" aria-hidden="true"></span><span>Ivory</span></label>
+                                <label class="shop-filter-color"><input type="checkbox" data-filter-group="color" value="midnight"><span class="shop-filter-color__swatch shop-filter-color__swatch--midnight" aria-hidden="true"></span><span>Midnight</span></label>
+                                <label class="shop-filter-color"><input type="checkbox" data-filter-group="color" value="sand"><span class="shop-filter-color__swatch shop-filter-color__swatch--sand" aria-hidden="true"></span><span>Sand</span></label>
+                                <label class="shop-filter-color"><input type="checkbox" data-filter-group="color" value="charcoal"><span class="shop-filter-color__swatch shop-filter-color__swatch--charcoal" aria-hidden="true"></span><span>Charcoal</span></label>
+                            </div>
+                        </fieldset>
 
-                    <!-- 002 -->
-                    <article class="product-card adx-card fade-in" data-collection="essentials" data-category="Men's Tailoring" data-size="L" data-price="3400">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-02.jpg" alt="Arabian Nights Bespoke Tuxedo" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-02.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 002</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=arabian-nights-tuxedo">Arabian Nights Bespoke Tuxedo</a></h3>
-                            <span class="adx-card__price" data-price-usd="3400">$3,400</span>
-                        </div>
-                    </article>
+                        <fieldset class="shop-filter-group">
+                            <legend>Availability</legend>
+                            <div class="shop-filter-options">
+                                <label class="shop-filter-option"><input type="radio" name="availability" value="all" checked> All pieces</label>
+                                <label class="shop-filter-option"><input type="radio" name="availability" value="available"> Available now</label>
+                                <label class="shop-filter-option"><input type="radio" name="availability" value="coming-soon"> Coming soon</label>
+                            </div>
+                        </fieldset>
 
-                    <!-- 003 -->
-                    <article class="product-card adx-card fade-in" data-collection="knitwear" data-category="Ethiopian Craft Line" data-size="One Size" data-price="1650">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-03.jpg" alt="Highland Weave Silk Cape" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 003</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=highland-weave-cape">Highland Weave Silk Cape</a></h3>
-                            <span class="adx-card__price" data-price-usd="1650">$1,650</span>
-                        </div>
-                    </article>
+                        <button class="shop-filter-clear" type="button" id="shop-filter-clear">Clear filters</button>
+                    </div>
+                </details>
 
-                    <!-- 004 -->
-                    <article class="product-card adx-card fade-in" data-collection="outerwear" data-category="UAE Limited Edition" data-size="S" data-price="3100">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-04.jpg" alt="Desert Bloom Silk Gown" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-02.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 004</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=desert-bloom-gown">Desert Bloom Silk Gown</a></h3>
-                            <span class="adx-card__price" data-price-usd="3100">$3,100</span>
-                        </div>
-                    </article>
+                <div>
+                    <div class="shop-grid product-grid" id="product-grid">
+                        <article class="product-card shop-card" data-product-card data-name="The Empress Kemis Evening Gown" data-category="Women's Couture" data-sizes="XS S M L" data-color="ivory" data-availability="available" data-collections="monarch" data-price="2850">
+                            <a class="shop-card__media" href="product-detail.html?id=empress-kemis-gown">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="ADISS eveningwear in warm directional light" loading="lazy" decoding="async">
+                                <span class="shop-card__available">Available</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 001</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=empress-kemis-gown">The Empress Kemis Evening Gown</a></h3>
+                                <p class="shop-card__category">Women&rsquo;s Couture</p>
+                                <span class="shop-card__price" data-price-usd="2850">$2,850</span>
+                            </div>
+                        </article>
 
-                    <!-- 005 -->
-                    <article class="product-card adx-card fade-in" data-collection="essentials" data-category="Men's Tailoring" data-size="L" data-price="2450">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-02.jpg" alt="The Diplomat Executive Suit" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 005</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=diplomat-executive-suit">The Diplomat Executive Suit</a></h3>
-                            <span class="adx-card__price" data-price-usd="2450">$2,450</span>
-                        </div>
-                    </article>
+                        <article class="product-card shop-card" data-product-card data-name="Arabian Nights Bespoke Tuxedo" data-category="Men's Tailoring" data-sizes="38R 40R 42R 44R" data-color="midnight" data-availability="available" data-collections="monarch" data-price="3400">
+                            <a class="shop-card__media" href="product-detail.html?id=arabian-nights-tuxedo">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="Contemporary dark tailoring in an editorial setting" loading="lazy" decoding="async">
+                                <span class="shop-card__available">Available</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 002</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=arabian-nights-tuxedo">Arabian Nights Bespoke Tuxedo</a></h3>
+                                <p class="shop-card__category">Men&rsquo;s Tailoring</p>
+                                <span class="shop-card__price" data-price-usd="3400">$3,400</span>
+                            </div>
+                        </article>
 
-                    <!-- 006 -->
-                    <article class="product-card adx-card fade-in" data-collection="essentials" data-category="Silk Accessories" data-size="One Size" data-price="320">
-                        <figure class="adx-card__media">
-                            <img class="adx-card__img adx-card__img--main" src="images/product-garment-03.jpg" alt="Habesha Heritage Silk Scarf" loading="lazy" decoding="async">
-                            <img class="adx-card__img adx-card__img--alt" src="images/lookbook-collection-02.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="adx-card__info">
-                            <span class="adx-card__index">ADISS / 006</span>
-                            <h3 class="adx-card__name"><a href="product-detail.html?id=habesha-heritage-scarf">Habesha Heritage Silk Scarf</a></h3>
-                            <span class="adx-card__price" data-price-usd="320">$320</span>
-                        </div>
-                    </article>
+                        <article class="product-card shop-card" data-product-card data-name="Highland Weave Silk Cape" data-category="Ethiopian Craft Line" data-sizes="One-Size" data-color="ivory" data-availability="available" data-collections="tibebe heritage-line" data-price="1650">
+                            <a class="shop-card__media" href="product-detail.html?id=highland-weave-cape">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="A flowing silhouette from the ADISS craft collection" loading="lazy" decoding="async">
+                                <span class="shop-card__available">Available</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 003</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=highland-weave-cape">Highland Weave Silk Cape</a></h3>
+                                <p class="shop-card__category">Ethiopian Craft Line</p>
+                                <span class="shop-card__price" data-price-usd="1650">$1,650</span>
+                            </div>
+                        </article>
 
+                        <article class="product-card shop-card shop-card__soon" data-product-card data-name="Desert Bloom Silk Gown" data-category="UAE Limited Edition" data-sizes="XS S M L" data-color="sand" data-availability="coming-soon" data-collections="tibebe">
+                            <a class="shop-card__media" href="product-detail.html?id=desert-bloom-gown">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="" loading="lazy" decoding="async">
+                                <span class="shop-card__soon-label">Coming Soon</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 004</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=desert-bloom-gown">Desert Bloom Silk Gown</a></h3>
+                                <p class="shop-card__category">UAE Limited Edition</p>
+                            </div>
+                        </article>
+
+                        <article class="product-card shop-card shop-card__soon" data-product-card data-name="The Diplomat Executive Suit" data-category="Men's Tailoring" data-sizes="38R 40R 42R 44R" data-color="charcoal" data-availability="coming-soon" data-collections="monarch heritage-line">
+                            <a class="shop-card__media" href="product-detail.html?id=diplomat-executive-suit">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="" loading="lazy" decoding="async">
+                                <span class="shop-card__soon-label">Coming Soon</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 005</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=diplomat-executive-suit">The Diplomat Executive Suit</a></h3>
+                                <p class="shop-card__category">Men&rsquo;s Tailoring</p>
+                            </div>
+                        </article>
+
+                        <article class="product-card shop-card shop-card__soon" data-product-card data-name="Habesha Heritage Silk Scarf" data-category="Silk Accessories" data-sizes="One-Size" data-color="ivory" data-availability="coming-soon" data-collections="heritage-line">
+                            <a class="shop-card__media" href="product-detail.html?id=habesha-heritage-scarf">
+                                <img class="shop-card__image" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=80" alt="" loading="lazy" decoding="async">
+                                <span class="shop-card__soon-label">Coming Soon</span>
+                            </a>
+                            <div class="shop-card__info">
+                                <span class="shop-card__index">ADISS / 006</span>
+                                <h3 class="shop-card__name"><a href="product-detail.html?id=habesha-heritage-scarf">Habesha Heritage Silk Scarf</a></h3>
+                                <p class="shop-card__category">Silk Accessories</p>
+                            </div>
+                        </article>
+
+                        <article class="shop-promo">
+                            <img class="shop-promo__image" src="images/lookbook-collection-02.jpg" alt="" loading="lazy" decoding="async">
+                            <span class="shop-promo__scrim" aria-hidden="true"></span>
+                            <div class="shop-promo__content">
+                                <p class="shop-promo__eyebrow">A living inheritance</p>
+                                <h3 class="shop-promo__title">The Heritage Line</h3>
+                                <a class="shop-promo__link" href="products.html#the-heritage-line">Explore the story <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="shop-empty" id="shop-empty" hidden>No pieces match those filters. Try another selection.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Quiet brand statement -->
-        <section class="adx-statement fade-in" aria-label="ADISS">
-            <div class="adx-shell">
-                <p class="adx-statement__text">We don&rsquo;t sell clothes.<span>We create presence.</span></p>
-                <a href="index.html" class="adx-statement__link">Enter the House <span aria-hidden="true">&rarr;</span></a>
+        <section class="shop-circle" aria-labelledby="shop-circle-title">
+            <div>
+                <p class="shop-circle__eyebrow">The ADISS Circle</p>
+                <h2 class="shop-circle__title" id="shop-circle-title">A closer view of the House.</h2>
+                <p class="shop-circle__copy">Private previews, considered notes, and first access to new chapters.</p>
             </div>
+            <a class="shop-circle__link" href="#footer-newsletter">Join the House Letter <span aria-hidden="true">&rarr;</span></a>
         </section>
-
     </main>
 
     <!-- Footer -->
@@ -387,5 +452,6 @@
     </div>
 
     <script src="js/main.js"></script>
+    <script src="js/shop-catalog.js"></script>
 </body>
 </html>

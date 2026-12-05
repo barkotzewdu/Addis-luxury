@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ADISS / 001 — Heritage T-shirt | ADISS</title>
-    <meta name="description" content="ADISS / 001 — the Heritage T-shirt in aged ivory. Hand-opened, torn and lightly burned edges, closed with a single metal chain and leather detail at the right chest.">
+    <title>Product | ADISS</title>
+    <meta name="description" content="Discover an ADISS piece: considered design, contemporary craft, and a distinct point of view.">
 
     <link rel="canonical" href="https://www.addisluxury.com/product-detail.html">
 
-    <meta property="og:title" content="ADISS / 001 — Heritage T-shirt">
-    <meta property="og:description" content="An archive-weight cotton tee in aged ivory, opened by hand and closed with metal and leather. Discover the object.">
+    <meta property="og:title" content="Product | ADISS">
+    <meta property="og:description" content="Discover an ADISS piece: considered design, contemporary craft, and a distinct point of view.">
     <meta property="og:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
     <meta property="og:url" content="https://www.addisluxury.com/product-detail.html">
     <meta property="og:type" content="product">
     <meta property="og:site_name" content="ADISS">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ADISS / 001 — Heritage T-shirt">
-    <meta name="twitter:description" content="An archive-weight cotton tee in aged ivory, opened by hand and closed with metal and leather.">
+    <meta name="twitter:title" content="Product | ADISS">
+    <meta name="twitter:description" content="Discover an ADISS piece: considered design, contemporary craft, and a distinct point of view.">
     <meta name="twitter:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
@@ -34,6 +34,8 @@
 
     <noscript><style>.ab-preloader{display:none!important}body.ab-preloading{overflow:auto!important}</style></noscript>
     <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/collections.css">
+    <link rel="stylesheet" href="css/product-editorial.css">
 
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -55,32 +57,21 @@
         });
     </script>
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="pdp-product-schema">
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": "ADISS / 001 — Heritage T-shirt",
-      "sku": "ADISS-001-HERITAGE-TEE",
-      "image": "https://www.addisluxury.com/images/social-share-og.jpg",
-      "description": "An archive-weight cotton T-shirt in aged ivory with hand-opened, torn and lightly burned edges, finished with a fine brushed-metal chain and hand-stitched leather detail at the right chest.",
-      "color": "Aged Ivory",
-      "material": "Long-staple cotton, brushed-metal chain, vegetable-tanned leather",
+      "name": "Product | ADISS",
+      "description": "Discover an ADISS piece: considered design, contemporary craft, and a distinct point of view.",
       "brand": {
         "@type": "Brand",
         "name": "ADISS"
       },
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.addisluxury.com/product-detail.html",
-        "priceCurrency": "AED",
-        "price": "590",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "ADISS" }
-      }
+      "offers": { "@type": "Offer", "priceCurrency": "USD", "seller": { "@type": "Organization", "name": "ADISS" } }
     }
     </script>
 </head>
-<body class="page-home pdp-page ab-preloading">
+<body class="page-home pdp-page cl-page ab-preloading">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Brand Preloader (onyx + ivory) -->
@@ -89,28 +80,34 @@
         <span class="ab-preloader__bar"></span>
     </div>
 
-    <!-- Ultra-Minimal Navigation Header (ADISS) -->
-    <header class="site-header ad-header ad-solid" id="site-header">
-        <div class="header-container ad-header__grid">
-            <div class="header-zone-left ad-header__left">
-                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Toggle mobile menu" aria-expanded="false">
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                </button>
-            </div>
-
-            <div class="ad-header__center">
+    <header class="site-header ad-header ad-solid cl-site-header" id="site-header">
+        <div class="header-container ad-header__grid cl-header__grid">
+            <div class="cl-header__brand">
                 <a href="index.html" class="site-logo ad-logo">ADISS</a>
             </div>
-
-            <div class="header-zone-right ad-header__right">
-                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search">
-                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <nav class="cl-header__nav" aria-label="Primary navigation">
+                <a class="cl-header__nav-link" href="index.html">Home</a>
+                <a class="cl-header__nav-link" href="products.html" aria-current="page">Collection</a>
+                <a class="cl-header__nav-link" href="shop.html">Atelier</a>
+                <a class="cl-header__nav-link" href="about.html">About</a>
+                <a class="cl-header__nav-link" href="account.html">Membership</a>
+            </nav>
+            <button type="button" class="nav-toggle-btn ad-nav-toggle cl-header__mobile-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <div class="header-zone-right ad-header__right cl-header__actions">
+                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search ADISS">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
                 </button>
-                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Client account">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.3-6.7 7.5-6.7s7.5 2.5 7.5 6.7"/></svg>
+                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Membership account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.2-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>
                 </a>
+                <button type="button" class="header-icon-btn ad-icon cart-trigger-btn" aria-label="Open shopping bag" aria-controls="cart-drawer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="cart-badge" aria-live="polite">0</span>
+                </button>
             </div>
         </div>
     </header>
@@ -125,14 +122,13 @@
         </div>
         <nav class="mobile-nav-list" aria-label="Menu">
             <a href="index.html" class="mobile-nav-link">Home</a>
-            <a href="shop.html" class="mobile-nav-link">Shop</a>
-            <a href="products.html" class="mobile-nav-link">Collections</a>
-            <a href="about.html" class="mobile-nav-link">Our Story</a>
-            <a href="blog.html" class="mobile-nav-link">Journal</a>
-            <a href="account.html" class="mobile-nav-link">Client Account</a>
+            <a href="products.html" class="mobile-nav-link active" aria-current="page">Collection</a>
+            <a href="shop.html" class="mobile-nav-link">Atelier</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
+            <a href="account.html" class="mobile-nav-link">Membership</a>
         </nav>
         <div class="mobile-nav-bottom">
-            <a href="account.html" class="mobile-nav-footlink">Client Area</a>
+            <a href="account.html" class="mobile-nav-footlink">Member Access</a>
             <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
@@ -191,14 +187,22 @@
                 <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1500&h=1900&q=80"
                      alt="Model wearing the ADISS Heritage T-shirt in aged ivory, photographed in warm directional light"
                      fetchpriority="high" decoding="async">
+                <nav class="pdp-hero__gallery-controls" aria-label="Product images">
+                    <button type="button" class="pdp-gallery-step" data-gallery-step="-1" aria-label="Previous product image">&uarr;</button>
+                    <span class="pdp-gallery-count" id="pdp-gallery-count" aria-live="polite">01 / 03</span>
+                    <button type="button" class="pdp-gallery-step" data-gallery-step="1" aria-label="Next product image">&darr;</button>
+                </nav>
             </figure>
 
             <div class="pdp-hero__panel">
                 <div class="pdp-hero__inner">
+                    <p class="pdp-hero__label" id="pdp-category">The House</p>
                     <p class="pdp-hero__index">ADISS / 001</p>
                     <h1 class="pdp-hero__title" id="pdp-title">Heritage T-shirt</h1>
+                    <p class="pdp-hero__intro" id="pdp-hero-intro">Heritage, carried forward &mdash; <em>not preserved in glass.</em></p>
                     <p class="pdp-hero__price">AED 590</p>
                     <p class="pdp-hero__desc">An archive-weight cotton tee in aged ivory, opened by hand along its seams and edges, then closed with a single metal chain and leather clasp at the right chest.</p>
+                    <p class="pdp-hero__availability" id="pdp-availability" aria-live="polite"></p>
 
                     <div class="pdp-buy">
                         <span class="pdp-size__label" id="size-label">Size</span>
@@ -211,19 +215,50 @@
                         </div>
 
                         <button type="button" class="pdp-add" id="pdp-add">
-                            <span>Add to Collection</span>
+                            <span>Add to Cart</span>
                             <span class="pdp-add__arrow" aria-hidden="true">&rarr;</span>
                         </button>
                         <p class="pdp-add__note" id="pdp-add-note" role="status" aria-live="polite"></p>
+                        <a class="pdp-view-details" href="#pdp-details">View Details <span aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
             </div>
         </section>
 
+        <section class="pdp-editorial" id="pdp-details" aria-labelledby="pdp-editorial-title">
+            <div class="pdp-editorial__collage">
+                <figure class="pdp-figure pdp-figure--portrait pdp-editorial__image pdp-editorial__image--large">
+                    <img id="pdp-editorial-image" src="images/lookbook-collection-01.jpg" alt="Editorial image from the ADISS lookbook" loading="lazy" decoding="async">
+                </figure>
+                <figure class="pdp-figure pdp-figure--square pdp-editorial__image pdp-editorial__image--detail">
+                    <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1000&h=1000&q=80" alt="Close editorial view of textile texture" loading="lazy" decoding="async">
+                </figure>
+                <figure class="pdp-figure pdp-figure--wide pdp-editorial__image pdp-editorial__image--wide">
+                    <img src="images/lookbook-collection-02.jpg" alt="ADISS collection in a considered studio setting" loading="lazy" decoding="async">
+                </figure>
+            </div>
+            <aside class="pdp-editorial__details">
+                <p class="pdp-kicker">The Particulars</p>
+                <h2 class="pdp-editorial__title" id="pdp-editorial-title">Made with intention.</h2>
+                <section class="pdp-editorial__item">
+                    <h3>Craftsmanship</h3>
+                    <p id="pdp-editorial-craft"></p>
+                </section>
+                <section class="pdp-editorial__item">
+                    <h3>Materials</h3>
+                    <ul id="pdp-editorial-materials"></ul>
+                </section>
+                <section class="pdp-editorial__item">
+                    <h3>Fit</h3>
+                    <p id="pdp-editorial-fit"></p>
+                </section>
+            </aside>
+        </section>
+
         <!-- =============================================================
              02 · THE CAMPAIGN — EDITORIAL GALLERY
              ============================================================= -->
-        <section class="pdp-campaign" aria-labelledby="gallery-title">
+        <section class="pdp-campaign" aria-labelledby="gallery-title" hidden>
             <div class="pdp-shell">
                 <div class="pdp-campaign__intro">
                     <p class="pdp-kicker">The Campaign</p>
@@ -337,7 +372,7 @@
         <!-- =============================================================
              03 · THE DETAILS
              ============================================================= -->
-        <section class="pdp-construction" aria-labelledby="details-title">
+        <section class="pdp-construction" aria-labelledby="details-title" hidden>
             <div class="pdp-shell">
                 <header class="pdp-construction__head">
                     <div class="pdp-construction__title">
@@ -446,7 +481,7 @@
         <!-- =============================================================
              05 · CRAFT
              ============================================================= -->
-        <section class="pdp-craft" aria-labelledby="craft-title">
+        <section class="pdp-craft" aria-labelledby="craft-title" hidden>
             <div class="pdp-shell">
                 <header class="pdp-craft__head">
                     <div class="pdp-craft__title">
@@ -498,7 +533,7 @@
         <!-- =============================================================
              06 · HERITAGE
              ============================================================= -->
-        <section class="pdp-heritage" aria-labelledby="heritage-title">
+        <section class="pdp-heritage" aria-labelledby="heritage-title" hidden>
             <div class="pdp-shell">
                 <div class="pdp-heritage__inner">
                     <figure class="pdp-heritage__media pdp-figure pdp-figure--wide pdp-figure--hover fade-in"
@@ -522,7 +557,7 @@
         <!-- =============================================================
              07 · THE PARTICULARS — ACCORDIONS
              ============================================================= -->
-        <section class="pdp-info" aria-label="Product information">
+        <section class="pdp-info" aria-label="Product information" hidden>
             <div class="pdp-shell">
                 <div class="pdp-info__inner">
                     <div class="pdp-info__aside">
@@ -653,7 +688,7 @@
         <!-- =============================================================
              09 · FINAL BRAND MOMENT
              ============================================================= -->
-        <section class="pdp-final" aria-label="ADISS">
+        <section class="pdp-final" aria-label="ADISS" hidden>
             <div class="pdp-shell">
                 <span class="pdp-final__logo">ADISS</span>
                 <p class="pdp-final__statement">We don&rsquo;t sell clothes. <span>We create presence.</span></p>

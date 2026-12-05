@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Collections | Addis Luxury</title>
-    <meta name="description" content="Explore Addis Luxury's bespoke collections: tailored suits, evening gowns, bridal couture, custom accessories, and our signature Heritage Line. Request a private fitting.">
+    <title>Collections | ADISS &mdash; A Journey Through Style</title>
+    <meta name="description" content="A journey through the ADISS collections: considered silhouettes, contemporary craft, and the enduring Heritage Line.">
 
     <link rel="canonical" href="https://www.addisluxury.com/products.html">
 
-    <meta property="og:title" content="Collections | Addis Luxury">
-    <meta property="og:description" content="Explore Addis Luxury's bespoke collections: tailored suits, evening gowns, bridal couture, custom accessories, and our signature Heritage Line. Request a private fitting.">
+    <meta property="og:title" content="Collections | ADISS &mdash; A Journey Through Style">
+    <meta property="og:description" content="A journey through the ADISS collections: considered silhouettes, contemporary craft, and the enduring Heritage Line.">
     <meta property="og:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
     <meta property="og:url" content="https://www.addisluxury.com/products.html">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Addis Luxury">
+    <meta property="og:site_name" content="ADISS">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Collections | Addis Luxury">
-    <meta name="twitter:description" content="Explore Addis Luxury's bespoke collections: tailored suits, evening gowns, bridal couture, custom accessories, and our signature Heritage Line. Request a private fitting.">
+    <meta name="twitter:title" content="Collections | ADISS &mdash; A Journey Through Style">
+    <meta name="twitter:description" content="A journey through the ADISS collections: considered silhouettes, contemporary craft, and the enduring Heritage Line.">
     <meta name="twitter:image" content="https://www.addisluxury.com/images/social-share-og.jpg">
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
@@ -33,385 +33,7 @@
 
     <link rel="stylesheet" href="css/styles.css">
 
-    <style>
-        /* ================================================================
-           COLLECTIONS — The House, presented as chapters.
-           Scoped entirely to products.html via the `.cl-` namespace.
-           ================================================================ */
-        .cl-page {
-            background-color: #F6F1E8;
-            color: #1A1A1A;
-        }
-
-        /* ---------- 00 · Page introduction ---------- */
-        .cl-intro {
-            padding: clamp(110px, 19vh, 230px) 0 clamp(80px, 13vh, 170px);
-            text-align: center;
-        }
-
-        .cl-intro__label {
-            display: inline-flex;
-            align-items: center;
-            gap: 18px;
-            margin: 0 0 clamp(24px, 3.4vh, 40px);
-            font-family: var(--font-body);
-            font-size: 0.66rem;
-            font-weight: 600;
-            letter-spacing: 0.46em;
-            text-indent: 0.46em;
-            text-transform: uppercase;
-            color: var(--ad-ink);
-        }
-
-        .cl-intro__label::before,
-        .cl-intro__label::after {
-            content: '';
-            width: 46px;
-            height: 1px;
-            background-color: rgba(28, 28, 28, 0.45);
-        }
-
-        .cl-intro__title {
-            margin: 0;
-            font-family: var(--font-heading);
-            font-weight: 400;
-            font-size: clamp(3.2rem, 11vw, 9rem);
-            line-height: 0.98;
-            letter-spacing: 0.02em;
-            color: #1A1A1A;
-        }
-
-        .cl-intro__statement {
-            margin: clamp(30px, 4.4vh, 50px) auto 0;
-            max-width: 42ch;
-            font-family: var(--font-heading);
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-            line-height: 1.75;
-            color: #6E665B;
-        }
-
-        /* ---------- Chapter shell ---------- */
-        .cl-chapter {
-            position: relative;
-        }
-
-        /* 01 · Campaign poster */
-        .cl-poster {
-            position: relative;
-            height: 86vh;
-            min-height: 560px;
-            max-height: 1040px;
-            overflow: hidden;
-            background-color: #14100B;
-        }
-
-        .cl-poster__img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .cl-poster__scrim {
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(to top, rgba(16, 12, 8, 0.62) 0%, rgba(16, 12, 8, 0.28) 32%, rgba(16, 12, 8, 0) 62%),
-                linear-gradient(to bottom, rgba(16, 12, 8, 0.32) 0%, rgba(16, 12, 8, 0) 26%);
-        }
-
-        .cl-poster__dissolve {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 15%;
-            pointer-events: none;
-            background: linear-gradient(to bottom, rgba(246, 241, 232, 0) 0%, rgba(246, 241, 232, 0.86) 60%, #F6F1E8 100%);
-        }
-
-        .cl-poster__chapter {
-            position: absolute;
-            top: calc(var(--header-height) + clamp(18px, 3.5vh, 40px));
-            left: 0;
-            right: 0;
-            z-index: 2;
-            margin: 0;
-            text-align: center;
-            font-family: var(--font-body);
-            font-size: 0.62rem;
-            font-weight: 500;
-            letter-spacing: 0.44em;
-            text-indent: 0.44em;
-            text-transform: uppercase;
-            color: rgba(244, 237, 226, 0.62);
-        }
-
-        .cl-poster__body {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 2;
-            padding-bottom: clamp(96px, 17vh, 172px);
-        }
-
-        .cl-poster__inner {
-            text-align: center;
-        }
-
-        .cl-poster__name {
-            margin: 0;
-            font-family: var(--font-heading);
-            font-weight: 400;
-            font-size: clamp(3rem, 11vw, 9.5rem);
-            line-height: 0.95;
-            letter-spacing: 0.06em;
-            text-indent: 0.06em;
-            text-transform: uppercase;
-            color: #F8F2E9;
-            text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .cl-poster__season {
-            margin: clamp(16px, 2.6vh, 30px) 0 0;
-            font-family: var(--font-body);
-            font-size: 0.68rem;
-            font-weight: 500;
-            letter-spacing: 0.42em;
-            text-indent: 0.42em;
-            text-transform: uppercase;
-            color: rgba(244, 237, 226, 0.78);
-        }
-
-        /* 02 · Collection narrative */
-        .cl-narrative {
-            padding: clamp(78px, 12vh, 150px) 0 clamp(64px, 10vh, 120px);
-            text-align: center;
-        }
-
-        .cl-narrative__text {
-            margin: 0 auto;
-            max-width: 32ch;
-            font-family: var(--font-heading);
-            font-weight: 400;
-            font-size: clamp(1.5rem, 3vw, 2.4rem);
-            line-height: 1.45;
-            color: #1A1A1A;
-        }
-
-        .cl-narrative__text em {
-            font-style: italic;
-            color: #3A3A3A;
-        }
-
-        /* 03 · Featured pieces */
-        .cl-pieces {
-            padding-bottom: clamp(110px, 17vh, 210px);
-        }
-
-        .cl-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(26px, 3.2vw, 56px);
-            align-items: start;
-        }
-
-        .cl-piece {
-            margin: 0;
-        }
-
-        .cl-piece__frame {
-            position: relative;
-            display: block;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            background-color: #EFE9DE;
-        }
-
-        .cl-piece__img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cl-piece__frame:hover .cl-piece__img,
-        .cl-piece__frame:focus-visible .cl-piece__img {
-            transform: scale(1.03);
-        }
-
-        .cl-piece__caption {
-            padding-top: 18px;
-        }
-
-        .cl-piece__index {
-            display: block;
-            font-family: var(--font-body);
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--ad-ink);
-        }
-
-        .cl-piece__name {
-            margin: 9px 0 5px;
-            font-family: var(--font-heading);
-            font-weight: 500;
-            font-size: 1.15rem;
-            line-height: 1.3;
-            letter-spacing: 0.02em;
-            color: #1A1A1A;
-        }
-
-        .cl-piece__price {
-            margin: 0;
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            font-weight: 400;
-            letter-spacing: 0.16em;
-            color: #6E665B;
-        }
-
-        /* 04 · Collection gateway */
-        .cl-gateway {
-            position: relative;
-            display: block;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            background-color: #1A1714;
-            color: #F4EDE2;
-            text-decoration: none;
-        }
-
-        .cl-gateway__img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.4;
-            filter: grayscale(0.2) brightness(0.92);
-            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
-        }
-
-        .cl-gateway__veil {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(13, 10, 7, 0.72) 0%, rgba(13, 10, 7, 0.28) 55%, rgba(13, 10, 7, 0.44) 100%);
-        }
-
-        .cl-gateway__body {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            text-align: center;
-            padding: 28px;
-        }
-
-        .cl-gateway__label {
-            font-family: var(--font-body);
-            font-size: 0.66rem;
-            font-weight: 600;
-            letter-spacing: 0.38em;
-            text-indent: 0.38em;
-            text-transform: uppercase;
-            color: rgba(244, 237, 226, 0.84);
-            transition: letter-spacing 0.7s cubic-bezier(0.16, 1, 0.3, 1), text-indent 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.7s ease;
-        }
-
-        .cl-gateway__arrow {
-            font-family: var(--font-body);
-            font-size: 1.05rem;
-            font-weight: 300;
-            line-height: 1;
-            color: var(--ad-ink);
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cl-gateway:hover .cl-gateway__img,
-        .cl-gateway:focus-visible .cl-gateway__img {
-            transform: scale(1.05);
-            opacity: 0.6;
-        }
-
-        .cl-gateway:hover .cl-gateway__label,
-        .cl-gateway:focus-visible .cl-gateway__label {
-            letter-spacing: 0.46em;
-            text-indent: 0.46em;
-            color: #FFFFFF;
-        }
-
-        .cl-gateway:hover .cl-gateway__arrow,
-        .cl-gateway:focus-visible .cl-gateway__arrow {
-            transform: translateX(6px);
-        }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 900px) {
-            .cl-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .cl-gateway {
-                grid-column: 1 / -1;
-                aspect-ratio: 16 / 9;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .cl-poster {
-                height: 78vh;
-                min-height: 470px;
-                max-height: 780px;
-            }
-
-            .cl-poster__body {
-                padding-bottom: clamp(80px, 15vh, 120px);
-            }
-
-            .cl-intro__label::before,
-            .cl-intro__label::after {
-                width: 26px;
-            }
-
-            .cl-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 44px;
-            }
-
-            .cl-gateway {
-                aspect-ratio: 4 / 5;
-            }
-        }
-
-        /* ---------- Reduced motion ---------- */
-        @media (prefers-reduced-motion: reduce) {
-            .cl-piece__img,
-            .cl-gateway__img,
-            .cl-gateway__label,
-            .cl-gateway__arrow {
-                transition: none;
-            }
-
-            .cl-piece__frame:hover .cl-piece__img,
-            .cl-gateway:hover .cl-gateway__img,
-            .cl-gateway:hover .cl-gateway__arrow {
-                transform: none;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/collections.css">
 
     <noscript><style>.ab-preloader{display:none!important}body.ab-preloading{overflow:auto!important}</style></noscript>
 
@@ -455,44 +77,19 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "Addis Luxury Bespoke Fitting",
-      "description": "Custom luxury fashion fittings offering tailored suits, evening gowns, bridal wear, and heritage pieces.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Addis Luxury"
-      },
-      "offers": {
-        "@type": "AggregateOffer",
-        "lowPrice": "800",
-        "highPrice": "5500",
-        "priceCurrency": "USD",
-        "offerCount": "3",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Essential Fit",
-            "price": "800",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Signature Fit",
-            "price": "2200",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Grand Atelier",
-            "price": "5500",
-            "priceCurrency": "USD"
-          }
-        ]
+      "@type": "CollectionPage",
+      "name": "Collections | ADISS",
+      "description": "Explore the ADISS collections: The Monarch, The Tibebe, and The Heritage Line.",
+      "url": "https://www.addisluxury.com/products.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ADISS",
+        "url": "https://www.addisluxury.com/"
       }
     }
     </script>
 </head>
-<body class="has-mobile-cta page-home ab-preloading">
+<body class="has-mobile-cta page-home cl-page ab-preloading">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Brand Preloader (onyx + ivory) -->
@@ -501,36 +98,39 @@
         <span class="ab-preloader__bar"></span>
     </div>
 
-<!-- Ultra-Minimal Navigation Header (ADISS) -->
-    <header class="site-header ad-header ad-solid" id="site-header">
-        <div class="header-container ad-header__grid">
-            <!-- Far Left: Minimal Menu Icon -->
-            <div class="header-zone-left ad-header__left">
-                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Toggle mobile menu" aria-expanded="false">
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                </button>
-            </div>
-
-            <!-- Center: Brand Logo -->
-            <div class="ad-header__center">
+<!-- ADISS Collections Header -->
+    <header class="site-header ad-header ad-solid cl-site-header" id="site-header">
+        <div class="header-container ad-header__grid cl-header__grid">
+            <div class="cl-header__brand">
                 <a href="index.html" class="site-logo ad-logo">ADISS</a>
             </div>
-
-            <!-- Right: Search + Profile -->
-            <div class="header-zone-right ad-header__right">
-                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search">
-                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <nav class="cl-header__nav" aria-label="Primary navigation">
+                <a class="cl-header__nav-link" href="index.html">Home</a>
+                <a class="cl-header__nav-link" href="products.html" aria-current="page">Collection</a>
+                <a class="cl-header__nav-link" href="shop.html">Atelier</a>
+                <a class="cl-header__nav-link" href="about.html">About</a>
+                <a class="cl-header__nav-link" href="account.html">Membership</a>
+            </nav>
+            <button type="button" class="nav-toggle-btn ad-nav-toggle cl-header__mobile-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <div class="header-zone-right ad-header__right cl-header__actions">
+                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search ADISS">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
                 </button>
-                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Client account">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.3-6.7 7.5-6.7s7.5 2.5 7.5 6.7"/></svg>
+                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Membership account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.2-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>
                 </a>
+                <button type="button" class="header-icon-btn ad-icon cart-trigger-btn" aria-label="Open shopping bag" aria-controls="cart-drawer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="cart-badge" aria-live="polite">0</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Menu Drawer (zero-scroll, fits one viewport) -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
         <div class="mobile-nav-header">
             <a href="index.html" class="site-logo">ADISS</a>
@@ -538,21 +138,20 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-        <nav class="mobile-nav-list" aria-label="Menu">
+        <nav class="mobile-nav-list" aria-label="Primary navigation">
             <a href="index.html" class="mobile-nav-link">Home</a>
-            <a href="shop.html" class="mobile-nav-link">Shop</a>
-            <a href="products.html" class="mobile-nav-link active">Collections</a>
-            <a href="about.html" class="mobile-nav-link">Our Story</a>
-            <a href="blog.html" class="mobile-nav-link">Journal</a>
-            <a href="account.html" class="mobile-nav-link">Client Account</a>
+            <a href="products.html" class="mobile-nav-link active" aria-current="page">Collection</a>
+            <a href="shop.html" class="mobile-nav-link">Atelier</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
+            <a href="account.html" class="mobile-nav-link">Membership</a>
         </nav>
         <div class="mobile-nav-bottom">
-            <a href="account.html" class="mobile-nav-footlink">Client Area</a>
+            <a href="account.html" class="mobile-nav-footlink">Member Access</a>
             <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 
-    <!-- Focused Search Overlay (pill pop-out) -->
+    <!-- Focused Search Overlay -->
     <div class="search-modal-overlay" id="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Search ADISS">
         <div class="search-pop">
             <div class="search-pop__pill">
@@ -594,259 +193,107 @@
         </div>
     </div>
 
-    <main id="main-content">
-        <header class="cl-intro">
-            <div class="container">
-                <p class="cl-intro__label">The House</p>
-                <h1 class="cl-intro__title">Collections</h1>
-                <p class="cl-intro__statement">Each collection is a study of character, craftsmanship and permanence.</p>
+    <main id="main-content" class="cl-main">
+        <section class="cl-hero" aria-labelledby="cl-hero-title">
+            <figure class="cl-hero__media">
+                <img src="images/hero-trench-coat.jpg" alt="A model in a tailored coat looking out across a mountain landscape at dusk" fetchpriority="high" decoding="async">
+            </figure>
+            <div class="cl-hero__scrim" aria-hidden="true"></div>
+            <div class="cl-hero__inner">
+                <p class="cl-hero__eyebrow">The House of ADISS</p>
+                <h1 class="cl-hero__title" id="cl-hero-title">A Journey Through Style</h1>
+                <p class="cl-hero__copy">Pieces shaped by character, considered craft, and the person you intend to become.</p>
+                <a class="cl-hero__cta" href="#collection-stories">Explore the collections <span aria-hidden="true">&rarr;</span></a>
             </div>
-        </header>
+        </section>
 
-        <!-- ============================ CHAPTER 01 · MONARCH ============================ -->
-        <article class="cl-chapter" aria-labelledby="cl-chapter-monarch">
-            <section class="cl-poster">
-                <img class="cl-poster__img" src="images/hero-trench-coat.jpg" alt="Monarch campaign — a tailored coat photographed in architectural light" loading="lazy">
-                <span class="cl-poster__scrim" aria-hidden="true"></span>
-                <span class="cl-poster__dissolve" aria-hidden="true"></span>
-                <p class="cl-poster__chapter">Chapter 01</p>
-                <div class="cl-poster__body">
-                    <div class="container cl-poster__inner">
-                        <h2 class="cl-poster__name" id="cl-chapter-monarch">Monarch</h2>
-                        <p class="cl-poster__season">Autumn / Winter 2026</p>
-                    </div>
+        <section class="cl-stories" id="collection-stories" aria-label="Featured collections">
+            <article class="cl-story" id="the-monarch">
+                <div class="cl-story__copy">
+                    <p class="cl-story__eyebrow">01 / A considered silhouette</p>
+                    <h2 class="cl-story__title">The Monarch</h2>
+                    <p class="cl-story__text">A study in balance: precise tailoring, quiet strength, and pieces made to hold their shape.</p>
+                    <a class="cl-story__link" href="shop.html?collection=monarch#shop-catalog">Discover the collection <span aria-hidden="true">&rarr;</span></a>
                 </div>
-            </section>
+                <figure class="cl-story__media">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=1500&amp;h=1900&amp;q=80" alt="Model wearing an ADISS Heritage T-shirt in warm directional light" loading="lazy" decoding="async">
+                </figure>
+            </article>
 
-            <section class="cl-narrative">
-                <div class="container">
-                    <p class="cl-narrative__text fade-in">A study of restraint.<br>Built through precision.<br><em>Created for those who understand that presence speaks more quietly than attention.</em></p>
+            <article class="cl-story" id="the-tibebe">
+                <div class="cl-story__copy">
+                    <p class="cl-story__eyebrow">02 / Form in motion</p>
+                    <h2 class="cl-story__title">The Tibebe</h2>
+                    <p class="cl-story__text">A softer line shaped by movement, tactile materials, and the confidence of everyday dressing.</p>
+                    <a class="cl-story__link" href="shop.html?collection=tibebe#shop-catalog">Discover the collection <span aria-hidden="true">&rarr;</span></a>
                 </div>
-            </section>
+                <figure class="cl-story__media">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1100&amp;h=1375&amp;q=80" alt="Editorial portrait expressing the ADISS design philosophy" loading="lazy" decoding="async">
+                </figure>
+            </article>
 
-            <section class="cl-pieces">
-                <div class="container">
-                    <div class="cl-grid">
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Monarch Tailored Coat">
-                                <img class="cl-piece__img" src="images/product-garment-01.jpg" alt="Monarch Tailored Coat by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 001</span>
-                                <h3 class="cl-piece__name">Monarch Tailored Coat</h3>
-                                <p class="cl-piece__price">AED 2,450</p>
-                            </figcaption>
-                        </figure>
-
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Monarch Silk Shirt">
-                                <img class="cl-piece__img" src="images/product-garment-03.jpg" alt="Monarch Silk Shirt by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 002</span>
-                                <h3 class="cl-piece__name">Monarch Silk Shirt</h3>
-                                <p class="cl-piece__price">AED 990</p>
-                            </figcaption>
-                        </figure>
-
-                        <a href="shop.html" class="cl-gateway fade-in" aria-label="Discover the Monarch collection">
-                            <img class="cl-gateway__img" src="images/lookbook-collection-02.jpg" alt="" aria-hidden="true" loading="lazy">
-                            <span class="cl-gateway__veil" aria-hidden="true"></span>
-                            <span class="cl-gateway__body">
-                                <span class="cl-gateway__label">Discover Monarch</span>
-                                <span class="cl-gateway__arrow" aria-hidden="true">&rarr;</span>
-                            </span>
-                        </a>
-                    </div>
+            <article class="cl-story" id="the-heritage-line">
+                <div class="cl-story__copy">
+                    <p class="cl-story__eyebrow">03 / An inheritance, carried forward</p>
+                    <h2 class="cl-story__title">The Heritage Line</h2>
+                    <p class="cl-story__text">A living thread between generations, expressed through material, detail, and contemporary construction.</p>
+                    <a class="cl-story__link" href="shop.html?collection=heritage-line#shop-catalog">Discover the collection <span aria-hidden="true">&rarr;</span></a>
                 </div>
-            </section>
-        </article>
+                <figure class="cl-story__media">
+                    <img src="images/lookbook-collection-02.jpg" alt="ADISS tailored coats presented as a collection" loading="lazy" decoding="async">
+                </figure>
+            </article>
+        </section>
 
-        <!-- ============================ CHAPTER 02 · HERITAGE ============================ -->
-        <article class="cl-chapter" aria-labelledby="cl-chapter-heritage">
-            <section class="cl-poster">
-                <img class="cl-poster__img" src="images/lookbook-collection-01.jpg" alt="Heritage campaign — handwoven textiles moving in soft light" loading="lazy">
-                <span class="cl-poster__scrim" aria-hidden="true"></span>
-                <span class="cl-poster__dissolve" aria-hidden="true"></span>
-                <p class="cl-poster__chapter">Chapter 02</p>
-                <div class="cl-poster__body">
-                    <div class="container cl-poster__inner">
-                        <h2 class="cl-poster__name" id="cl-chapter-heritage">Heritage</h2>
-                        <p class="cl-poster__season">Volume I &middot; The First Chapter</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cl-narrative">
-                <div class="container">
-                    <p class="cl-narrative__text fade-in">Woven from memory.<br>Held in the hand.<br><em>A lineage carried forward, thread by thread.</em></p>
-                </div>
-            </section>
-
-            <section class="cl-pieces">
-                <div class="container">
-                    <div class="cl-grid">
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Heritage T-Shirt">
-                                <img class="cl-piece__img" src="images/product-garment-03.jpg" alt="Heritage T-Shirt by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 003</span>
-                                <h3 class="cl-piece__name">Heritage T-Shirt</h3>
-                                <p class="cl-piece__price">AED 590</p>
-                            </figcaption>
-                        </figure>
-
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Heritage Woven Scarf">
-                                <img class="cl-piece__img" src="images/product-garment-04.jpg" alt="Heritage Woven Scarf by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 004</span>
-                                <h3 class="cl-piece__name">Heritage Woven Scarf</h3>
-                                <p class="cl-piece__price">AED 720</p>
-                            </figcaption>
-                        </figure>
-
-                        <a href="shop.html" class="cl-gateway fade-in" aria-label="Discover the Heritage collection">
-                            <img class="cl-gateway__img" src="images/product-garment-01.jpg" alt="" aria-hidden="true" loading="lazy">
-                            <span class="cl-gateway__veil" aria-hidden="true"></span>
-                            <span class="cl-gateway__body">
-                                <span class="cl-gateway__label">Discover Heritage</span>
-                                <span class="cl-gateway__arrow" aria-hidden="true">&rarr;</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </article>
-
-        <!-- ============================ CHAPTER 03 · ARCHIVE ============================ -->
-        <article class="cl-chapter" aria-labelledby="cl-chapter-archive">
-            <section class="cl-poster">
-                <img class="cl-poster__img" src="images/lookbook-collection-02.jpg" alt="Archive campaign — a composed silhouette against a quiet interior" loading="lazy">
-                <span class="cl-poster__scrim" aria-hidden="true"></span>
-                <span class="cl-poster__dissolve" aria-hidden="true"></span>
-                <p class="cl-poster__chapter">Chapter 03</p>
-                <div class="cl-poster__body">
-                    <div class="container cl-poster__inner">
-                        <h2 class="cl-poster__name" id="cl-chapter-archive">Archive</h2>
-                        <p class="cl-poster__season">Volume II</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cl-narrative">
-                <div class="container">
-                    <p class="cl-narrative__text fade-in">What endures is not loud.<br>Drawn from our earliest patterns.<br><em>Kept not for nostalgia, but for permanence.</em></p>
-                </div>
-            </section>
-
-            <section class="cl-pieces">
-                <div class="container">
-                    <div class="cl-grid">
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Archive Field Jacket">
-                                <img class="cl-piece__img" src="images/product-garment-04.jpg" alt="Archive Field Jacket by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 005</span>
-                                <h3 class="cl-piece__name">Archive Field Jacket</h3>
-                                <p class="cl-piece__price">AED 1,650</p>
-                            </figcaption>
-                        </figure>
-
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Archive Pleated Trouser">
-                                <img class="cl-piece__img" src="images/product-garment-01.jpg" alt="Archive Pleated Trouser by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 006</span>
-                                <h3 class="cl-piece__name">Archive Pleated Trouser</h3>
-                                <p class="cl-piece__price">AED 880</p>
-                            </figcaption>
-                        </figure>
-
-                        <a href="shop.html" class="cl-gateway fade-in" aria-label="Enter the Archive collection">
-                            <img class="cl-gateway__img" src="images/before-after-fitting.jpg" alt="" aria-hidden="true" loading="lazy">
-                            <span class="cl-gateway__veil" aria-hidden="true"></span>
-                            <span class="cl-gateway__body">
-                                <span class="cl-gateway__label">Enter the Collection</span>
-                                <span class="cl-gateway__arrow" aria-hidden="true">&rarr;</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </article>
-
-        <!-- ============================ CHAPTER 04 · NOCTURNE ============================ -->
-        <article class="cl-chapter" aria-labelledby="cl-chapter-nocturne">
-            <section class="cl-poster">
-                <img class="cl-poster__img" src="images/product-garment-02.jpg" alt="Nocturne campaign — a dark tailored silhouette in low light" loading="lazy">
-                <span class="cl-poster__scrim" aria-hidden="true"></span>
-                <span class="cl-poster__dissolve" aria-hidden="true"></span>
-                <p class="cl-poster__chapter">Chapter 04</p>
-                <div class="cl-poster__body">
-                    <div class="container cl-poster__inner">
-                        <h2 class="cl-poster__name" id="cl-chapter-nocturne">Nocturne</h2>
-                        <p class="cl-poster__season">Volume III</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cl-narrative">
-                <div class="container">
-                    <p class="cl-narrative__text fade-in">Made for the hours after.<br>Dark, deliberate, luminous.<br><em>Where character is felt rather than seen.</em></p>
-                </div>
-            </section>
-
-            <section class="cl-pieces">
-                <div class="container">
-                    <div class="cl-grid">
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Nocturne Evening Gown">
-                                <img class="cl-piece__img" src="images/product-garment-04.jpg" alt="Nocturne Evening Gown by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 007</span>
-                                <h3 class="cl-piece__name">Nocturne Evening Gown</h3>
-                                <p class="cl-piece__price">AED 3,200</p>
-                            </figcaption>
-                        </figure>
-
-                        <figure class="cl-piece fade-in">
-                            <a href="product-detail.html" class="cl-piece__frame" aria-label="View the Nocturne Velvet Blazer">
-                                <img class="cl-piece__img" src="images/product-garment-03.jpg" alt="Nocturne Velvet Blazer by Adiss" loading="lazy">
-                            </a>
-                            <figcaption class="cl-piece__caption">
-                                <span class="cl-piece__index">Adiss / 008</span>
-                                <h3 class="cl-piece__name">Nocturne Velvet Blazer</h3>
-                                <p class="cl-piece__price">AED 2,100</p>
-                            </figcaption>
-                        </figure>
-
-                        <a href="shop.html" class="cl-gateway fade-in" aria-label="Discover the Nocturne collection">
-                            <img class="cl-gateway__img" src="images/hero-trench-coat.jpg" alt="" aria-hidden="true" loading="lazy">
-                            <span class="cl-gateway__veil" aria-hidden="true"></span>
-                            <span class="cl-gateway__body">
-                                <span class="cl-gateway__label">Discover Nocturne</span>
-                                <span class="cl-gateway__arrow" aria-hidden="true">&rarr;</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </article>
+        <section class="cl-coming" aria-labelledby="cl-coming-title">
+            <header class="cl-coming__heading">
+                <p class="cl-coming__eyebrow">The next chapters</p>
+                <h2 class="cl-coming__title" id="cl-coming-title">Still unfolding</h2>
+                <p class="cl-coming__intro">Six new stories are taking shape. Each will arrive in its own time.</p>
+            </header>
+            <div class="cl-coming__grid">
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Atlas</h3></div>
+                </article>
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Nomad</h3></div>
+                </article>
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Eidolon</h3></div>
+                </article>
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Dynasty</h3></div>
+                </article>
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="images/fabric-texture.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Odyssey</h3></div>
+                </article>
+                <article class="cl-coming-card">
+                    <img class="cl-coming-card__image" src="images/hero-trench-coat.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="cl-coming-card__scrim" aria-hidden="true"></span>
+                    <div class="cl-coming-card__content"><p class="cl-coming-card__status">Coming Soon</p><h3 class="cl-coming-card__title">The Legacy</h3></div>
+                </article>
+            </div>
+        </section>
     </main>
 
-        <footer class="site-footer ad-footer">
+        <footer class="site-footer ad-footer cl-footer">
         <div class="container">
             <div class="ad-footer__grid">
 
                 <div class="ad-footer__brand">
                     <a href="index.html" class="ad-footer__logo">ADISS</a>
                     <p class="ad-footer__tagline">Dress the person you intend to become. Quietly tailored pieces for a life considered.</p>
+                    <p class="cl-footer__location">Addis Ababa &middot; Dubai</p>
                 </div>
 
                 <div class="ad-footer__news">
