@@ -7,17 +7,15 @@
 (function () {
     'use strict';
 
-    function readSession() {
+    function hasAccessToken() {
         try {
-            const raw = window.localStorage.getItem('addis_session');
-            const parsed = raw ? JSON.parse(raw) : null;
-            return parsed && parsed.email ? parsed : null;
+            return Boolean(window.sessionStorage.getItem('adiss_access_token'));
         } catch (err) {
-            return null;
+            return false;
         }
     }
 
-    if (!readSession()) {
+    if (!hasAccessToken()) {
         window.location.replace('login.html?next=account.html');
     }
 })();

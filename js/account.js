@@ -61,23 +61,120 @@
     store.preferences = Object.assign({}, DEFAULTS.preferences, store.preferences || {});
     store.profile = Object.assign({}, DEFAULTS.profile, store.profile || {});
 
-    function readSession() {
-        try {
-            const raw = localStorage.getItem('addis_session');
-            const parsed = raw ? JSON.parse(raw) : null;
-            return parsed && parsed.email ? parsed : null;
-        } catch (err) {
-            return null;
-        }
-    }
-
-    const session = readSession();
-    if (session && session.name) {
-        store.profile.fullName = session.name;
-    }
+    let hasMeasurementRecord = false;
 
     function save() {
         writeStore(store);
+    }
+
+    function unwrapResponse(response) {
+        let payload = response;
+        while (payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object') {
+            payload = payload.data;
+        }
+        return payload;
+    }
+
+    async function loadAccountData() {
+        const api = window.ADISS_API;
+        if (!api || !api.isAuthenticated()) return;
+
+        try {
+            api.showStatus(document.getElementById('profile'), 'Loading your profile…', 'loading');
+            const profileResult = unwrapResponse(await api.auth.profile());
+            const profile = profileResult && (profileResult.profile || profileResult);
+            if (profile && typeof profile === 'object') {
+                Object.keys(store.profile).forEach(function (key) {
+                    if (profile[key] !== undefined && profile[key] !== null) store.profile[key] = profile[key];
+                });
+                if ((!profile.fullName || store.profile.fullName === DEFAULTS.profile.fullName) && (profile.firstName || profile.lastName)) {
+                    store.profile.fullName = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+                }
+                hydrate();
+                api.showStatus(document.getElementById('profile'), '', '');
+            }
+        } catch (error) {
+            api.showStatus(document.getElementById('profile'), error.message, 'error');
+        }
+
+        try {
+            api.showStatus(document.getElementById('measurements'), 'Loading your measurements…', 'loading');
+            const record = unwrapResponse(await api.measurements.get());
+            const measurements = record && (record.measurements || record);
+            if (measurements && typeof measurements === 'object') {
+                Object.keys(store.measurements).forEach(function (key) {
+                    if (measurements[key] !== undefined && measurements[key] !== null) {
+                        store.measurements[key] = measurements[key];
+                        hasMeasurementRecord = true;
+                    }
+                });
+                hydrate();
+            }
+            api.showStatus(document.getElementById('measurements'), '', '');
+        } catch (error) {
+            api.showStatus(document.getElementById('measurements'), error.status === 404 ? '' : error.message, error.status === 404 ? '' : 'error');
+        }
+    }
+
+    async function persistProfile() {
+        const api = window.ADISS_API;
+        if (!api || !api.isAuthenticated()) return;
+        const panel = document.getElementById('profile');
+        const button = panel && panel.querySelector('[data-edit="profile"]');
+        if (button) button.disabled = true;
+
+        try {
+            await api.auth.updateProfile({
+                fullName: store.profile.fullName,
+                country: store.profile.country,
+                language: store.profile.language,
+                currency: store.profile.currency
+            });
+            api.showStatus(panel, 'Your profile has been saved.', 'success');
+        } catch (error) {
+            api.showStatus(panel, error.message, 'error');
+        } finally {
+            if (button) button.disabled = false;
+        }
+    }
+
+    async function persistMeasurements() {
+        const api = window.ADISS_API;
+        if (!api || !api.isAuthenticated()) return;
+        const panel = document.getElementById('measurements');
+        const button = panel && panel.querySelector('[data-edit="measurements"]');
+        if (button) button.disabled = true;
+
+        try {
+            const payload = {
+                height: store.measurements.height,
+                weight: store.measurements.weight,
+                build: store.measurements.build,
+                shoulder: store.measurements.shoulder,
+                chest: store.measurements.chest,
+                waist: store.measurements.waist,
+                fit: store.measurements.fit
+            };
+            const response = hasMeasurementRecord
+                ? await api.measurements.update(payload)
+                : await api.measurements.create(payload);
+            hasMeasurementRecord = true;
+            const record = unwrapResponse(response);
+            const measurements = record && (record.measurements || record);
+            if (measurements && typeof measurements === 'object') {
+                Object.keys(payload).forEach(function (key) {
+                    if (measurements[key] !== undefined && measurements[key] !== null) {
+                        store.measurements[key] = measurements[key];
+                    }
+                });
+                hydrate();
+            }
+            api.showStatus(panel, 'Your measurements have been saved.', 'success');
+        } catch (error) {
+            api.showStatus(panel, error.message, 'error');
+        } finally {
+            if (button) button.disabled = false;
+        }
     }
 
     /* -------------------------------------------------------------------
@@ -239,6 +336,8 @@
                 }
                 save();
                 if (key === 'measurements' || key === 'preferences') refreshRecommendations();
+                if (key === 'profile') persistProfile();
+                if (key === 'measurements') persistMeasurements();
             }
         });
     });
@@ -383,11 +482,7 @@
     const signOut = document.getElementById('pc-signout');
     if (signOut) {
         signOut.addEventListener('click', function () {
-            try {
-                localStorage.removeItem('addis_session');
-            } catch (err) {
-                /* storage unavailable - the navigation still leaves the salon */
-            }
+            if (window.ADISS_API) window.ADISS_API.auth.logout();
             window.location.replace('index.html');
         });
     }
@@ -424,4 +519,5 @@
     }
 
     hydrate();
+    loadAccountData();
 })();

@@ -131,7 +131,7 @@
         </nav>
         <div class="mobile-nav-bottom">
             <a href="account.html" class="mobile-nav-footlink">Client Area</a>
-            <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
+            <a href="#consultation-request" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 
@@ -325,7 +325,57 @@
             <div class="container">
                 <h2 style="font-family: var(--ad-serif); font-size: 2.5rem; color: var(--color-white); margin-bottom: 16px;">Your Story Could Be Next</h2>
                 <p style="font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.8; color: rgba(250,248,245,0.8); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">Begin your bespoke journey today and let us craft a garment that speaks to your unique heritage and lifestyle.</p>
-                <a href="index.html#contact" class="btn btn--primary">Book Your Consultation</a>
+                <a href="#consultation-request" class="btn btn--primary">Book Your Consultation</a>
+            </div>
+        </section>
+
+        <section class="section" id="consultation-request" aria-labelledby="consultation-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="consultation-title">Request a Private Consultation</h2>
+                    <p>Share a little about the piece you have in mind. Our atelier will be in touch to arrange a fitting.</p>
+                </div>
+                <form id="consultation-form" data-api-form>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-first-name">First name</label>
+                            <input class="form__input" id="consultation-first-name" name="firstName" required autocomplete="given-name">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-last-name">Last name</label>
+                            <input class="form__input" id="consultation-last-name" name="lastName" required autocomplete="family-name">
+                        </div>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-email">Email</label>
+                            <input class="form__input" id="consultation-email" name="email" type="email" required autocomplete="email">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-phone">Phone</label>
+                            <input class="form__input" id="consultation-phone" name="phone" type="tel" autocomplete="tel">
+                        </div>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-atelier">Preferred atelier</label>
+                            <select class="form__select" id="consultation-atelier" name="atelier">
+                                <option value="Addis Ababa">Addis Ababa</option>
+                                <option value="Dubai">Dubai</option>
+                                <option value="Remote">Remote consultation</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="consultation-date">Preferred date</label>
+                            <input class="form__input" id="consultation-date" name="preferredDate" type="date">
+                        </div>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="consultation-notes">What would you like to discuss?</label>
+                        <textarea class="form__input" id="consultation-notes" name="notes" rows="4"></textarea>
+                    </div>
+                    <button class="btn btn--primary" type="submit">Request Consultation</button>
+                </form>
             </div>
         </section>
 
@@ -404,6 +454,8 @@
         </div>
     </div>
 
+    <script src="js/api-client.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/api-integration.js"></script>
 </body>
 </html>

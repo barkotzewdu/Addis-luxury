@@ -174,12 +174,12 @@
                 '<span class="cart-item-meta">Size: ' + size + '</span>',
                 '<span class="cart-item-price">' + lineTotal + '</span>',
                 '<div class="cart-qty-control">',
-                '<button type="button" class="cart-qty-btn" data-cart-action="decrease" data-id="' + id + '" data-size="' + size + '" aria-label="Decrease quantity">-</button>',
+                '<button type="button" class="cart-qty-btn" data-cart-action="decrease" data-id="' + id + '" data-size="' + size + '" data-cart-item-id="' + escapeHtml(item.cartItemId || '') + '" aria-label="Decrease quantity">-</button>',
                 '<span class="cart-qty-val">' + item.quantity + '</span>',
-                '<button type="button" class="cart-qty-btn" data-cart-action="increase" data-id="' + id + '" data-size="' + size + '" aria-label="Increase quantity">+</button>',
+                '<button type="button" class="cart-qty-btn" data-cart-action="increase" data-id="' + id + '" data-size="' + size + '" data-cart-item-id="' + escapeHtml(item.cartItemId || '') + '" aria-label="Increase quantity">+</button>',
                 '</div>',
                 '</div>',
-                '<button type="button" class="cart-item-remove" data-cart-action="remove" data-id="' + id + '" data-size="' + size + '">Remove</button>',
+                '<button type="button" class="cart-item-remove" data-cart-action="remove" data-id="' + id + '" data-size="' + size + '" data-cart-item-id="' + escapeHtml(item.cartItemId || '') + '">Remove</button>',
                 '</div>'
             ].join('');
         },
@@ -252,6 +252,49 @@
        Cart store — public API
        ===================================================================== */
     const Cart = {
+        itemsFromResponse(response) {
+            let payload = response;
+            while (payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object') {
+                payload = payload.data;
+            }
+            const items = payload && (payload.items || payload.cartItems || payload.lineItems);
+            if (!Array.isArray(items)) {
+                throw new window.ADISS_API.ApiError('The cart response did not contain an item list. Check the CartDTO contract.', 502, response);
+            }
+            return items.map(item => {
+                const product = item.product || {};
+                const variant = item.variant || {};
+                return {
+                    cartItemId: item.itemId || item.cartItemId || item.id,
+                    id: item.productId || product.id || item.id,
+                    title: item.productName || product.name || item.title || item.name || 'ADISS piece',
+                    priceUSD: Number(item.priceUSD || item.unitPrice || item.price || product.priceUSD || product.price || 0),
+                    size: item.size || variant.size || item.variantName || 'M',
+                    image: item.imageUrl || product.imageUrl || item.image || product.image || 'images/product-garment-01.jpg',
+                    quantity: Number(item.quantity || 1),
+                    category: item.category || product.category || 'Bespoke Line',
+                    variantId: item.variantId || variant.id
+                };
+            });
+        },
+
+        applyResponse(response) {
+            state.cart = this.itemsFromResponse(response);
+            this.save();
+            return state.cart;
+        },
+
+        async load() {
+            if (!window.ADISS_API || !window.ADISS_API.isAuthenticated()) return;
+            try {
+                const response = await window.ADISS_API.cart.get();
+                this.applyResponse(response);
+            } catch (error) {
+                window.ADISS_API.showStatus($('#cart-drawer-items'), error.message, 'error');
+                window.ADISS_API.showStatus($('#full-cart-items-container'), error.message, 'error');
+            }
+        },
+
         save() {
             localStorage.setItem(STORAGE.cart, JSON.stringify(state.cart));
             Cart.updateBadge();
@@ -268,7 +311,24 @@
             });
         },
 
-        add(product) {
+        async add(product) {
+            if (window.ADISS_API && window.ADISS_API.isAuthenticated()) {
+                CartDrawer.open();
+                window.ADISS_API.showStatus($('#cart-drawer-items'), 'Adding your piece to the bag…', 'loading');
+                try {
+                    const response = await window.ADISS_API.cart.add({
+                        productId: product.productId || product.id,
+                        variantId: product.variantId,
+                        size: product.size || 'M',
+                        quantity: product.quantity || 1
+                    });
+                    this.applyResponse(response);
+                } catch (error) {
+                    window.ADISS_API.showStatus($('#cart-drawer-items'), error.message, 'error');
+                }
+                return;
+            }
+
             const existing = state.cart.find(item => item.id === product.id && item.size === product.size);
             if (existing) {
                 existing.quantity += product.quantity || 1;
@@ -287,9 +347,28 @@
             CartDrawer.open();
         },
 
-        updateQty(id, size, delta) {
+        async updateQty(id, size, delta, cartItemId) {
             const item = state.cart.find(i => i.id === id && i.size === size);
             if (!item) return;
+
+            if (window.ADISS_API && window.ADISS_API.isAuthenticated()) {
+                const itemId = cartItemId || item.cartItemId;
+                if (!itemId) {
+                    window.ADISS_API.showStatus($('#cart-drawer-items'), 'This cart item is missing its server ID. Reload the page and try again.', 'error');
+                    return;
+                }
+                try {
+                    const quantity = item.quantity + delta;
+                    const response = quantity <= 0
+                        ? await window.ADISS_API.cart.remove(itemId)
+                        : await window.ADISS_API.cart.update(itemId, { quantity: quantity });
+                    this.applyResponse(response);
+                } catch (error) {
+                    window.ADISS_API.showStatus($('#cart-drawer-items'), error.message, 'error');
+                    window.ADISS_API.showStatus($('#full-cart-items-container'), error.message, 'error');
+                }
+                return;
+            }
 
             item.quantity += delta;
             if (item.quantity <= 0) {
@@ -298,7 +377,23 @@
             Cart.save();
         },
 
-        remove(id, size) {
+        async remove(id, size, cartItemId) {
+            if (window.ADISS_API && window.ADISS_API.isAuthenticated()) {
+                const item = state.cart.find(i => i.id === id && i.size === size);
+                const itemId = cartItemId || (item && item.cartItemId);
+                if (!itemId) {
+                    window.ADISS_API.showStatus($('#cart-drawer-items'), 'This cart item is missing its server ID. Reload the page and try again.', 'error');
+                    return;
+                }
+                try {
+                    const response = await window.ADISS_API.cart.remove(itemId);
+                    this.applyResponse(response);
+                } catch (error) {
+                    window.ADISS_API.showStatus($('#cart-drawer-items'), error.message, 'error');
+                    window.ADISS_API.showStatus($('#full-cart-items-container'), error.message, 'error');
+                }
+                return;
+            }
             state.cart = state.cart.filter(i => !(i.id === id && i.size === size));
             Cart.save();
         }
@@ -788,7 +883,7 @@
     const Forms = {
         init() {
             $$('form').forEach(form => {
-                if (form.id === 'footer-newsletter') return;
+                if (form.id === 'footer-newsletter' || form.hasAttribute('data-api-form') || form.matches('.auth-form')) return;
 
                 form.addEventListener('submit', event => {
                     event.preventDefault();
@@ -815,16 +910,36 @@
                 const input = newsletter.querySelector('.ad-newsletter__input');
                 const status = $('#footer-newsletter-status');
 
-                if (input && input.value.trim()) {
+                if (!input || !input.value.trim()) {
+                    if (input) {
+                        input.classList.add('has-error');
+                        input.addEventListener('input', () => input.classList.remove('has-error'), { once: true });
+                    }
+                    return;
+                }
+
+                const submit = newsletter.querySelector('[type="submit"]');
+                if (submit) submit.disabled = true;
+                if (status) {
+                    status.textContent = 'Joining the House Letter…';
+                    status.classList.add('is-visible');
+                }
+
+                window.ADISS_API.newsletter.subscribe({ email: input.value.trim() }).then(() => {
                     if (status) {
                         status.textContent = 'Welcome to ADISS — you are on the list.';
                         status.classList.add('is-visible');
+                        status.classList.remove('is-error');
                     }
                     newsletter.reset();
-                } else if (input) {
-                    input.classList.add('has-error');
-                    input.addEventListener('input', () => input.classList.remove('has-error'), { once: true });
-                }
+                }).catch(error => {
+                    if (status) {
+                        status.textContent = error.message;
+                        status.classList.add('is-visible', 'is-error');
+                    }
+                }).finally(() => {
+                    if (submit) submit.disabled = false;
+                });
             });
         }
     };
@@ -1016,10 +1131,11 @@
                 const type = action.getAttribute('data-cart-action');
                 const id = action.getAttribute('data-id');
                 const size = action.getAttribute('data-size');
+                const itemId = action.getAttribute('data-cart-item-id');
 
-                if (type === 'increase') Cart.updateQty(id, size, 1);
-                else if (type === 'decrease') Cart.updateQty(id, size, -1);
-                else if (type === 'remove') Cart.remove(id, size);
+                if (type === 'increase') Cart.updateQty(id, size, 1, itemId);
+                else if (type === 'decrease') Cart.updateQty(id, size, -1, itemId);
+                else if (type === 'remove') Cart.remove(id, size, itemId);
                 return;
             }
 
@@ -1034,6 +1150,8 @@
        ===================================================================== */
     window.ADISS = {
         state: state,
+        api: window.ADISS_API,
+        formatPrice: formatPrice,
         currency: Currency,
         cart: Cart,
         drawer: CartDrawer,
@@ -1056,6 +1174,7 @@
 
         Cart.updateBadge();
         Currency.apply();
+        Cart.load();
 
         Search.init();
         Navigation.init();

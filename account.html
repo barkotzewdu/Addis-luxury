@@ -99,7 +99,7 @@
         </nav>
         <div class="mobile-nav-bottom">
             <a href="account.html" class="mobile-nav-footlink">Client Area</a>
-            <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
+            <a href="case-studies.html#consultation-request" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 
@@ -267,38 +267,22 @@
                                 <a href="shop.html" class="pc-action">View All &rarr;</a>
                             </div>
                             <p class="pc-panel__note">Pieces you&rsquo;ve purchased</p>
-                            <div class="pc-cards">
-                                <a href="product-detail.html" class="pc-card">
-                                    <figure class="pc-card__frame">
-                                        <img src="images/product-garment-01.jpg" alt="Heritage T-Shirt" loading="lazy" decoding="async">
-                                    </figure>
-                                    <div class="pc-card__info">
-                                        <span class="pc-card__index">ADISS / 001</span>
-                                        <h3 class="pc-card__name">Heritage T-Shirt</h3>
-                                        <span class="pc-card__meta">Purchased 12 Sep 2026</span>
-                                    </div>
-                                </a>
-                                <a href="product-detail.html" class="pc-card">
-                                    <figure class="pc-card__frame">
-                                        <img src="images/product-garment-02.jpg" alt="Signature Sweater" loading="lazy" decoding="async">
-                                    </figure>
-                                    <div class="pc-card__info">
-                                        <span class="pc-card__index">ADISS / 002</span>
-                                        <h3 class="pc-card__name">Signature Sweater</h3>
-                                        <span class="pc-card__meta">Purchased 20 Sep 2026</span>
-                                    </div>
-                                </a>
-                                <a href="product-detail.html" class="pc-card">
-                                    <figure class="pc-card__frame">
-                                        <img src="images/product-garment-03.jpg" alt="Archive Trench" loading="lazy" decoding="async">
-                                    </figure>
-                                    <div class="pc-card__info">
-                                        <span class="pc-card__index">ADISS / 004</span>
-                                        <h3 class="pc-card__name">Archive Trench</h3>
-                                        <span class="pc-card__meta">Purchased 4 Oct 2026</span>
-                                    </div>
-                                </a>
+                            <div class="pc-cards" id="pc-purchased-pieces">
+                                <p class="pc-panel__note">Your purchased pieces will appear here.</p>
                             </div>
+                            <section class="pc-order-history" id="pc-order-history" aria-labelledby="pc-order-history-title">
+                                <h3 class="pc-order-history__title" id="pc-order-history-title">Order History</h3>
+                                <div id="pc-selected-order"></div>
+                                <div id="pc-order-list" aria-live="polite">
+                                    <p class="pc-panel__note">Your recent orders will appear here.</p>
+                                </div>
+                            </section>
+                            <section class="pc-order-history" id="pc-consultation-history" aria-labelledby="pc-consultation-history-title">
+                                <h3 class="pc-order-history__title" id="pc-consultation-history-title">Consultation Requests</h3>
+                                <div id="pc-consultation-list" aria-live="polite">
+                                    <p class="pc-panel__note">Your consultation requests will appear here.</p>
+                                </div>
+                            </section>
                         </article>
 
                         <!-- Your Preferences -->
@@ -676,7 +660,9 @@
         </div>
     </div>
 
+    <script src="js/api-client.js"></script>
     <script src="js/main.js"></script>
     <script src="js/account.js"></script>
+    <script src="js/api-integration.js"></script>
 </body>
 </html>

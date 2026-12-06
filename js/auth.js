@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
             let firstInvalid = null;
@@ -232,11 +232,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const submitBtn = form.querySelector('.btn-cultivate');
+            const originalLabel = submitBtn ? submitBtn.textContent : '';
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Please wait...';
             }
-            setStatus(statusEl, 'One moment - preparing your private atelier...', 'success');
+            setStatus(statusEl, 'Connecting to the ADISS private atelier…', null);
 
             const requestedNext = new URLSearchParams(window.location.search).get('next');
             const destination = requestedNext === 'account.html'
@@ -244,34 +245,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 : (form.getAttribute('data-success') || 'account.html');
 
             const emailField = form.querySelector('input[type="email"]');
+            const email = emailField ? emailField.value.trim() : '';
             const firstField = form.querySelector('input[name="firstName"]');
             const lastField = form.querySelector('input[name="lastName"]');
-            const email = emailField ? emailField.value.trim() : '';
-            const typedName = [firstField, lastField]
-                .filter(Boolean)
-                .map(field => field.value.trim())
-                .filter(Boolean)
-                .join(' ');
-            const fallbackName = email ? email.split('@')[0].replace(/[._-]+/g, ' ') : 'Private Client';
+
+            const credentials = form.id === 'register-form'
+                ? {
+                    firstName: firstField ? firstField.value.trim() : '',
+                    lastName: lastField ? lastField.value.trim() : '',
+                    email: email,
+                    password: (form.querySelector('input[type="password"]') || {}).value || ''
+                }
+                : {
+                    email: email,
+                    password: (form.querySelector('input[type="password"]') || {}).value || ''
+                };
 
             try {
-                window.localStorage.setItem('addis_session', JSON.stringify({
-                    email: email,
-                    name: typedName || fallbackName,
-                    createdAt: Date.now()
-                }));
-            } catch (err) {
-                setStatus(statusEl, 'Your browser is blocking local storage, so the salon cannot be opened in this session.', 'error');
+                const result = form.id === 'register-form'
+                    ? await window.ADISS_API.auth.register(credentials)
+                    : await window.ADISS_API.auth.login(credentials);
+                if (!result) throw new Error('The authentication response was empty.');
+            } catch (error) {
+                setStatus(statusEl, error.message, 'error');
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Sign In';
+                    submitBtn.textContent = originalLabel;
                 }
                 return;
             }
 
-            window.setTimeout(() => {
-                window.location.href = destination;
-            }, 500);
+            window.location.href = destination;
         });
     });
 
@@ -284,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault();
             const form = forgotLink.closest('form');
             const statusEl = form ? form.querySelector('.form-status') : null;
-            setStatus(statusEl, 'A password reset link has been dispatched to your email address.', 'success');
+            setStatus(statusEl, 'Password reset is not available in the current API contract. Please contact Client Services.', 'error');
         });
     }
 
@@ -296,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const provider = btn.getAttribute('data-provider') || 'provider';
             const form = btn.closest('form');
             const statusEl = form ? form.querySelector('.form-status') : null;
-            setStatus(statusEl, 'Connecting to ' + provider + '…', 'success');
+            setStatus(statusEl, provider + ' sign-in is not available in the current API contract.', 'error');
         });
     });
 });
