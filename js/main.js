@@ -464,6 +464,39 @@
             const overlay = this.ensureOverlay();
             const closeBtn = $('#mobile-nav-close');
             const close = () => this.close(drawer, toggle, overlay);
+            const navList = $('.mobile-nav-list', drawer);
+
+            if (navList) {
+                const links = [
+                    { label: 'Home', href: 'index.html' },
+                    { label: 'Collection', href: 'products.html' },
+                    { label: 'Atelier', href: 'shop.html' },
+                    { label: 'About', href: 'about.html' },
+                    { label: 'Membership', href: 'account.html' },
+                    { label: 'Journal', href: 'blog.html' },
+                    { label: 'Client Services', href: 'case-studies.html' },
+                    { label: 'Shopping Bag', href: 'cart.html' }
+                ];
+                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                const activePage = {
+                    'product-detail.html': 'products.html',
+                    'login.html': 'account.html',
+                    'founder.html': 'about.html'
+                }[currentPage] || currentPage;
+
+                navList.setAttribute('aria-label', 'Primary navigation');
+                navList.replaceChildren(...links.map(item => {
+                    const link = document.createElement('a');
+                    link.href = item.href;
+                    link.className = 'mobile-nav-link';
+                    link.textContent = item.label;
+                    if (item.href === activePage) {
+                        link.classList.add('active');
+                        link.setAttribute('aria-current', 'page');
+                    }
+                    return link;
+                }));
+            }
 
             drawer.setAttribute('aria-hidden', 'true');
             drawer.setAttribute('role', 'dialog');

@@ -32,6 +32,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/homepage-editorial.css">
 
     <noscript><style>.ab-preloader{display:none!important}body.ab-preloading{overflow:auto!important}</style></noscript>
 
@@ -141,7 +142,7 @@
     }
     </script>
 </head>
-<body class="has-mobile-cta page-home ab-preloading">
+<body class="page-home home-editorial-page ab-preloading">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Brand Preloader (onyx + ivory) -->
@@ -155,7 +156,7 @@
         <div class="header-container ad-header__grid">
             <!-- Far Left: Minimal Menu Icon -->
             <div class="header-zone-left ad-header__left">
-                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Open page menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
                     <span class="nav-toggle-bar"></span>
                     <span class="nav-toggle-bar"></span>
                     <span class="nav-toggle-bar"></span>
@@ -175,6 +176,10 @@
                 <a href="account.html" class="header-icon-btn ad-icon" aria-label="Client account">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.3-6.7 7.5-6.7s7.5 2.5 7.5 6.7"/></svg>
                 </a>
+                <button type="button" class="header-icon-btn ad-icon cart-trigger-btn" aria-label="Open shopping bag" aria-controls="cart-drawer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="cart-badge" aria-live="polite">0</span>
+                </button>
             </div>
         </div>
     </header>
@@ -245,316 +250,70 @@
         </div>
     </div>
 
-<!-- =============================================================
-     ADISS HOMEPAGE — Editorial / Museum Gallery
-     Sections: Cinematic Hero · Manifesto · Collection · Narrative ·
-               Private Commission · Closing
-     ============================================================= -->
-    <main id="main-content" class="homepage">
-
-        <!-- 01 · Cinematic Hero (ADISS) -->
-        <section class="hm-hero hm-hero--adiss" aria-label="ADISS introduction">
-            <div class="hm-hero__media" aria-hidden="true">
-                <video
-                    src="vids/hero.mp4"
-                    poster="images/hero-trench-coat.jpg"
-                    class="hm-hero__video"
-                    muted
-                    playsinline
-                    preload="metadata"
-                    aria-hidden="true"
-                ></video>
-                <span class="hm-hero__scrim"></span>
-            </div>
-            <div class="container hm-hero__body hm-hero__body--adiss">
-                <p class="hm-hero__motto">Character, Made Visible</p>
-                <h1 class="hm-hero__wordmark">ADISS</h1>
-                <p class="hm-hero__quote">What lives within us is often unseen &mdash; our character, our values, our ambition, our vision.</p>
-                <p class="hm-hero__support">ADISS gives form to the unseen, creating timeless pieces that become an expression of who you are.</p>
-                <a href="#collection" class="hm-hero__enter">Enter ADISS <span aria-hidden="true">&rarr;</span></a>
+    <!-- ADISS Editorial Homepage -->
+    <main id="main-content" class="homepage home-editorial">
+        <section class="home-hero" aria-labelledby="home-hero-title">
+            <img class="home-hero__image" src="images/adiss-heritage-hero.png" alt="ADISS models in Ethiopian-inspired couture beneath sculptural modern architecture" fetchpriority="high">
+            <div class="home-hero__scrim" aria-hidden="true"></div>
+            <div class="home-hero__content">
+                <p class="home-eyebrow"><span>ADISS</span></p>
+                <h1 id="home-hero-title">Dress The Person<br>You Intend To Become.</h1>
+                <p class="home-hero__lede">A modern maison, rooted in heritage,<br>designed for what&rsquo;s next.</p>
+                <a class="home-outline-link" href="products.html">Explore Collection <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
 
-        <!-- 02 · House Manifesto -->
-        <section class="hm-manifesto" aria-labelledby="hm-manifesto-title">
-            <div class="container">
-                <div class="hm-manifesto__grid">
-                    <div class="hm-manifesto__side">
-                        <p class="hm-kicker hm-kicker--ink"><span class="hm-kicker__rule" aria-hidden="true"></span>The House of ADISS</p>
-                        <p class="hm-manifesto__note">Ethiopian hand-loomed heritage in quiet dialogue with Arabian tailoring discipline. Nothing is produced for the sake of production.</p>
-                        <a href="about.html" class="hm-link hm-link--ink">Read Our Story</a>
-                    </div>
+        <section class="home-values" aria-label="The ADISS standard">
+            <div class="home-values__item"><h2>Timeless Design</h2><p>Beyond trends.</p></div>
+            <div class="home-values__item"><h2>Exceptional Craftsmanship</h2><p>In every detail.</p></div>
+            <div class="home-values__item"><h2>Cultural Heritage</h2><p>A deeper story.</p></div>
+            <div class="home-values__item"><h2>Innovative Experience</h2><p>Powered by technology.</p></div>
+        </section>
 
-                    <!-- House film — cinematic brand film set between the statement and the thesis -->
-                    <figure class="hm-film">
-                        <div class="hm-film__media">
-                            <video
-                                class="hm-film__video"
-                                src="vids/hero.mp4"
-                                poster="images/hero-trench-coat.jpg"
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-hidden="true"
-                                tabindex="-1"
-                            ></video>
-                        </div>
-                        <figcaption class="hm-film__caption">
-                            <span class="hm-kicker hm-kicker--ink"><span class="hm-kicker__rule" aria-hidden="true"></span>The House Film</span>
-                            <span class="hm-film__note">Cloth, light and hand &mdash; a quiet study of the ADISS atelier.</span>
-                        </figcaption>
-                    </figure>
-
-                    <div class="hm-manifesto__main">
-                        <h2 id="hm-manifesto-title" class="hm-display">Fashion, treated the way fine art deserves — slowly, materially, and with meaning.</h2>
-                        <p class="hm-manifesto__text">Every commission begins with a private conversation, not a catalogue. Cloth is chosen for its weight and memory; patterns are drafted as architecture; and each garment is finished for a single body — meant to be kept for generations.</p>
-                    </div>
-                </div>
-
-                <dl class="hm-facts">
-                    <div class="hm-fact">
-                        <dt><span class="hm-fact__no">01</span>Ethiopian Silk &amp; Cotton</dt>
-                        <dd>Hand-loomed by master weaver cooperatives across the Ethiopian highlands.</dd>
-                    </div>
-                    <div class="hm-fact">
-                        <dt><span class="hm-fact__no">02</span>Anglo-Italian Wool</dt>
-                        <dd>Structured tailoring cloth sourced from historic mills in Italy and England.</dd>
-                    </div>
-                    <div class="hm-fact">
-                        <dt><span class="hm-fact__no">03</span>Two Fitting Ateliers</dt>
-                        <dd>Private salons on Bole Road and at Fashion Avenue, The Dubai Mall.</dd>
-                    </div>
-                </dl>
+        <section class="home-collection" id="collection" aria-labelledby="home-collection-title">
+            <div class="home-collection__intro">
+                <p class="home-eyebrow"><span>The Collection</span></p>
+                <h2 id="home-collection-title">A Journey<br>Through Style</h2>
+                <a class="home-text-link" href="products.html">Explore the Collection <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="home-collection__models" aria-label="Explore the ADISS collection">
+                <a class="home-model home-model--one" href="products.html" aria-label="Explore men's black embroidered couture">
+                    <img src="images/adiss-three-model-editorial.png" alt="Model wearing black couture with Ethiopian embroidery" loading="lazy">
+                </a>
+                <a class="home-model home-model--two" href="products.html" aria-label="Explore women's ivory couture">
+                    <img src="images/adiss-three-model-editorial.png" alt="Model wearing an ivory couture cape with woven detailing" loading="lazy">
+                </a>
+                <a class="home-model home-model--three" href="products.html" aria-label="Explore ivory men's tailoring">
+                    <img src="images/adiss-three-model-editorial.png" alt="Model wearing ivory tailoring with a traditional embroidered sash" loading="lazy">
+                </a>
             </div>
         </section>
 
-        <!-- 03 · The Collection (Staggered Editorial Gallery) -->
-        <section class="hm-collection" id="collection" aria-labelledby="hm-collection-title">
-            <div class="container">
-                <div class="hm-collection__head">
-                    <div>
-                        <p class="hm-kicker hm-kicker--ink"><span class="hm-kicker__rule" aria-hidden="true"></span>01 &middot; The Collection</p>
-                        <h2 id="hm-collection-title" class="hm-collection__title">Signature Pieces</h2>
-                    </div>
-                    <p class="hm-collection__note">Each piece begins with a consultation. For direct orders with measurement verification, visit the online boutique.</p>
-                </div>
-
-                <div class="hm-plates">
-                    <article class="hm-plate">
-                        <figure class="hm-plate__figure fade-in">
-                            <span class="hm-plate__tag">Women's Couture</span>
-                            <a href="product-detail.html" class="hm-plate__media" aria-label="View The Empress Kemis Evening Gown">
-                                <img src="images/product-garment-01.jpg" alt="The Empress Kemis Evening Gown in handwoven Ethiopian silk" loading="lazy" class="hm-plate__img">
-                            </a>
-                        </figure>
-                        <div class="hm-plate__text fade-in">
-                            <span class="hm-plate__no">01</span>
-                            <h3 class="hm-plate__title"><a href="product-detail.html">The Empress Kemis Evening Gown</a></h3>
-                            <p class="hm-plate__desc">Handwoven Ethiopian silk with intricate geometric borders and structured corsetry.</p>
-                            <ul class="hm-plate__meta">
-                                <li>Handwoven Ethiopian silk</li>
-                                <li>Fine handwoven borders</li>
-                                <li>Addis Ababa atelier</li>
-                            </ul>
-                            <a href="product-detail.html" class="hm-link hm-link--ink hm-link--arrow">View the piece</a>
-                        </div>
-                    </article>
-
-                    <article class="hm-plate hm-plate--reverse">
-                        <div class="hm-plate__text fade-in">
-                            <span class="hm-plate__no">02</span>
-                            <h3 class="hm-plate__title"><a href="product-detail.html">Arabian Nights Bespoke Tuxedo</a></h3>
-                            <p class="hm-plate__desc">Super 150s midnight-navy Italian wool, accented by an Ethiopian hand-spun cotton satin lapel lining.</p>
-                            <ul class="hm-plate__meta">
-                                <li>Super 150s Italian wool</li>
-                                <li>Hand-spun cotton lapel</li>
-                                <li>Dubai atelier</li>
-                            </ul>
-                            <a href="product-detail.html" class="hm-link hm-link--ink hm-link--arrow">View the piece</a>
-                        </div>
-                        <figure class="hm-plate__figure fade-in">
-                            <span class="hm-plate__tag">Men's Tailoring</span>
-                            <a href="product-detail.html" class="hm-plate__media" aria-label="View Arabian Nights Bespoke Tuxedo">
-                                <img src="images/product-garment-02.jpg" alt="Arabian Nights Bespoke Tuxedo in midnight navy wool" loading="lazy" class="hm-plate__img">
-                            </a>
-                        </figure>
-                    </article>
-
-                    <article class="hm-plate">
-                        <figure class="hm-plate__figure fade-in">
-                            <span class="hm-plate__tag">Ethiopian Craft Line</span>
-                            <a href="products.html" class="hm-plate__media hm-plate__media--wide" aria-label="View the Heritage Line collection">
-                                <img src="images/lookbook-collection-01.jpg" alt="Highland Weave Silk Cape from the Heritage Line" loading="lazy" class="hm-plate__img">
-                            </a>
-                        </figure>
-                        <div class="hm-plate__text fade-in">
-                            <span class="hm-plate__no">03</span>
-                            <h3 class="hm-plate__title"><a href="products.html">The Heritage Line — Highland Weave Cape</a></h3>
-                            <p class="hm-plate__desc">A dramatic detachable cape, hand-loomed in the southern highlands with subtle ivory accents.</p>
-                            <ul class="hm-plate__meta">
-                                <li>Hand-loomed shemma weave</li>
-                                <li>Autumn / Winter edition</li>
-                                <li>Ethiopian craft line</li>
-                            </ul>
-                            <a href="products.html" class="hm-link hm-link--ink hm-link--arrow">Explore the collection</a>
-                        </div>
-                    </article>
-
-                    <article class="hm-plate hm-plate--reverse">
-                        <div class="hm-plate__text fade-in">
-                            <span class="hm-plate__no">04</span>
-                            <h3 class="hm-plate__title"><a href="products.html">Desert Bloom — Weightless Evening Silk</a></h3>
-                            <p class="hm-plate__desc">Weightless silhouettes in organic silk, drawing architectural inspiration from Arabian coastal and desert landscapes.</p>
-                            <ul class="hm-plate__meta">
-                                <li>Organic silk</li>
-                                <li>Spring / Summer edition</li>
-                                <li>Dubai atelier</li>
-                            </ul>
-                            <a href="products.html" class="hm-link hm-link--ink hm-link--arrow">Explore the collection</a>
-                        </div>
-                        <figure class="hm-plate__figure fade-in">
-                            <span class="hm-plate__tag">Spring / Summer</span>
-                            <a href="products.html" class="hm-plate__media hm-plate__media--wide" aria-label="View the Desert Bloom collection">
-                                <img src="images/lookbook-collection-02.jpg" alt="Desert Bloom collection in weightless organic silk" loading="lazy" class="hm-plate__img">
-                            </a>
-                        </figure>
-                    </article>
-                </div>
-
-                <div class="hm-collection__more">
-                    <a href="shop.html" class="hm-cta hm-cta--ink">Shop All Pieces</a>
-                    <a href="products.html" class="hm-link hm-link--ink">View Seasonal Collections</a>
-                </div>
+        <section class="home-philosophy" aria-labelledby="home-philosophy-title">
+            <div class="home-philosophy__image">
+                <img src="images/fabric-texture.jpg" alt="Close detail of handwoven Ethiopian cloth" loading="lazy">
+            </div>
+            <div class="home-philosophy__copy">
+                <p class="home-eyebrow"><span>The ADISS Philosophy</span></p>
+                <h2 id="home-philosophy-title">Heritage. Innovation.<br>Confidence.</h2>
+                <p>A contemporary luxury house where Ethiopian craftsmanship meets modern design, and tradition inspires the future.</p>
+                <a class="home-text-link" href="about.html">Learn More <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
 
-        <!-- 04 · Brand Narrative -->
-        <section class="hm-story" aria-labelledby="hm-story-title">
-            <div class="container">
-                <p class="hm-kicker"><span class="hm-kicker__rule" aria-hidden="true"></span>Our Narrative</p>
-                <h2 id="hm-story-title" class="hm-story__lead">A garment begins long before the needle meets the cloth.</h2>
-                <div class="hm-story__grid">
-                    <p>In the highlands of Ethiopia, silk is still spun and loomed by hand — thread by patient thread — by weavers whose families have practised the craft for generations. The cloth carries the memory of the land it came from.</p>
-                    <p>In our ateliers, master pattern cutters approach a garment as architecture, drafting, fitting, and refitting until the silhouette belongs entirely to its wearer. Two or three fittings are never an inconvenience; they are the point.</p>
-                </div>
-                <ul class="hm-quotes">
-                    <li class="hm-quote">
-                        <p>&ldquo;The incorporation of authentic Ethiopian silk tilf into my tuxedo jacket made it a genuine conversation piece.&rdquo;</p>
-                        <cite>Private Client &mdash; Dubai</cite>
-                    </li>
-                    <li class="hm-quote">
-                        <p>&ldquo;My wedding gown honoured both sides of our family perfectly. The craftsmanship was remarkable.&rdquo;</p>
-                        <cite>Private Client &mdash; London</cite>
-                    </li>
-                    <li class="hm-quote">
-                        <p>&ldquo;Impeccable tailoring, and the hand-spun cotton breathes wonderfully in the Gulf climate.&rdquo;</p>
-                        <cite>Private Client &mdash; Riyadh</cite>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 05 · Private Commission -->
-        <section class="hm-contact" id="contact" aria-labelledby="hm-contact-title">
-            <div class="container hm-contact__grid">
-                <div class="hm-contact__intro">
-                    <p class="hm-kicker hm-kicker--ink"><span class="hm-kicker__rule" aria-hidden="true"></span>Private Commission</p>
-                    <h2 id="hm-contact-title">Begin Your Bespoke Journey</h2>
-                    <p>Reserve a private consultation at either flagship atelier, or request a virtual design appointment from anywhere in the world.</p>
-
-                    <ul class="hm-ateliers">
-                        <li class="hm-atelier">
-                            <span class="hm-atelier__mark" aria-hidden="true">Addis</span>
-                            <div>
-                                <h3>Addis Ababa Flagship Atelier</h3>
-                                <p>Bole Road, Near Edna Mall &middot; <a href="tel:+251116618800">+251 11 661 8800</a></p>
-                            </div>
-                        </li>
-                        <li class="hm-atelier">
-                            <span class="hm-atelier__mark" aria-hidden="true">Dubai</span>
-                            <div>
-                                <h3>Dubai Boutique &amp; Salon</h3>
-                                <p>Fashion Avenue, The Dubai Mall &middot; <a href="tel:+97143627500">+971 4 362 7500</a></p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="hm-contact__panel">
-                    <form class="form fade-in" id="inquiry-form">
-                        <div class="form__row">
-                            <div class="form__group">
-                                <label class="form__label">First Name *</label>
-                                <input type="text" class="form__input" required placeholder="Elena">
-                            </div>
-                            <div class="form__group">
-                                <label class="form__label">Last Name *</label>
-                                <input type="text" class="form__input" required placeholder="Haile">
-                            </div>
-                        </div>
-
-                        <div class="form__row">
-                            <div class="form__group">
-                                <label class="form__label">Email Address *</label>
-                                <input type="email" class="form__input" required placeholder="elena@example.com">
-                            </div>
-                            <div class="form__group">
-                                <label class="form__label">Phone Number *</label>
-                                <input type="tel" class="form__input" required placeholder="+971 50 123 4567">
-                            </div>
-                        </div>
-
-                        <div class="form__row">
-                            <div class="form__group">
-                                <label class="form__label">Preferred Atelier Location *</label>
-                                <select class="form__select" required>
-                                    <option value="">Select Atelier Location</option>
-                                    <option value="Dubai">Dubai, UAE (The Dubai Mall Fashion Avenue)</option>
-                                    <option value="Addis">Addis Ababa, Ethiopia (Bole Road Flagship)</option>
-                                    <option value="Virtual">International Virtual Fitting Concierge</option>
-                                </select>
-                            </div>
-                            <div class="form__group">
-                                <label class="form__label">Garment Interest *</label>
-                                <select class="form__select" required>
-                                    <option value="">Select Service / Garment</option>
-                                    <option value="Gown">Evening Couture &amp; Kemis Gowns</option>
-                                    <option value="Tuxedo">Bespoke Suits &amp; Tuxedos</option>
-                                    <option value="Bridal">Bridal &amp; Nuptial Ensemble</option>
-                                    <option value="Heritage">The Heritage Line Ready-to-Wear</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form__group">
-                            <label class="form__label">Design Notes &amp; Occasion Date *</label>
-                            <textarea class="form__textarea" required placeholder="Please describe your garment vision, fabric preferences, and any upcoming celebration dates."></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn--full btn--large form__submit hm-form-submit">Submit Consultation Request</button>
-                        <p class="form__note">Our concierge team will respond within 24 hours to confirm your appointment.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- 06 · Closing Note -->
-        <section class="hm-closing" aria-label="Closing note">
-            <div class="container">
-                <p class="hm-kicker hm-kicker--ink"><span class="hm-kicker__rule" aria-hidden="true"></span>Bespoke &amp; Made to Order</p>
-                <h2 class="hm-closing__title">Made once.<br><em>Kept for generations.</em></h2>
-                <a href="shop.html" class="hm-cta hm-cta--ink">Explore the Collection</a>
+        <section class="home-membership" aria-labelledby="home-membership-title">
+            <img class="home-membership__image" src="images/hero-trench-coat.jpg" alt="" loading="lazy">
+            <div class="home-membership__scrim" aria-hidden="true"></div>
+            <div class="home-membership__copy">
+                <p class="home-eyebrow">ADISS Membership</p>
+                <h2 id="home-membership-title">More Than Fashion.</h2>
+                <p>Exclusive access. Bespoke experiences. A community.</p>
+                <a class="home-outline-link" href="account.html">Join the Membership <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
     </main>
 
-    <!-- Mobile Sticky CTA -->
-    <div class="mobile-cta" id="mobile-cta">
-        <a href="#contact" class="btn btn--primary mobile-cta__btn">Book Your Private Consultation</a>
-    </div>
-
-    <!-- Footer (ADISS) -->
+<!-- Footer (ADISS) -->
     <footer class="site-footer ad-footer">
         <div class="container">
             <div class="ad-footer__grid">

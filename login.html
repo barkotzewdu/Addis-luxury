@@ -16,9 +16,63 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/auth.css">
 </head>
 <body class="page-auth">
+
+    <header class="site-header ad-header ad-solid" id="site-header">
+        <div class="header-container ad-header__grid">
+            <div class="header-zone-left ad-header__left">
+                <button type="button" class="nav-toggle-btn ad-nav-toggle" id="nav-toggle-btn" aria-label="Open page menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+            </div>
+            <div class="ad-header__center">
+                <a href="index.html" class="site-logo ad-logo">ADISS</a>
+            </div>
+            <div class="header-zone-right ad-header__right">
+                <button type="button" class="header-icon-btn ad-icon search-trigger-btn" aria-label="Search ADISS">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+                </button>
+                <a href="account.html" class="header-icon-btn ad-icon" aria-label="Membership account" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.2-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>
+                </a>
+                <a href="cart.html" class="header-icon-btn ad-icon" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Page menu">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="site-logo">ADISS</a>
+            <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-nav-list" aria-label="Primary navigation"></nav>
+        <div class="mobile-nav-bottom">
+            <a href="login.html" class="mobile-nav-footlink">Private Client Access</a>
+            <a href="index.html#contact" class="mobile-nav-footlink mobile-nav-footlink--accent">Book a Private Consultation <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </div>
+
+    <div class="search-modal-overlay" id="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Search ADISS">
+        <div class="search-pop">
+            <div class="search-pop__pill">
+                <svg class="search-pop__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" class="search-pop__input" id="search-input" placeholder="Search pieces, collections, stories" autocomplete="off" aria-label="Search ADISS">
+                <button type="button" class="search-pop__close" id="search-modal-close" aria-label="Close search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="search-results-list search-pop__results" id="search-results-list"></div>
+        </div>
+    </div>
 
     <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading ADISS">
         <div class="preloader__inner">
@@ -235,6 +289,7 @@
         </div>
     </main>
 
+    <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
 </body>
 </html>
