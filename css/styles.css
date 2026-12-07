@@ -95,6 +95,24 @@ body.drawer-open {
     overflow: hidden;
 }
 
+.api-status {
+    margin-top: 12px;
+    color: var(--color-gray);
+    font-size: 0.84rem;
+}
+
+.api-status--error,
+.form-status.is-error,
+.ad-newsletter__status.is-error {
+    color: var(--color-error);
+}
+
+.api-status--success,
+.form-status.is-success,
+.ad-newsletter__status.is-success {
+    color: var(--color-success);
+}
+
 img {
     max-width: 100%;
     height: auto;

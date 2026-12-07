@@ -11,13 +11,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const collectionParam = new URLSearchParams(window.location.search).get('collection');
     const selectedCollection = Object.prototype.hasOwnProperty.call(collections, collectionParam) ? collectionParam : '';
-    const cards = Array.from(grid.querySelectorAll('[data-product-card]'));
+    let cards = Array.from(grid.querySelectorAll('[data-product-card]'));
     const promo = grid.querySelector('.shop-promo');
     const resultCount = document.getElementById('shop-result-count');
     const emptyState = document.getElementById('shop-empty');
     const sortSelect = document.getElementById('shop-sort');
     const clearButton = document.getElementById('shop-filter-clear');
-    const originalOrder = new Map(cards.map((card, index) => [card, index]));
+    let originalOrder = new Map(cards.map((card, index) => [card, index]));
 
     if (selectedCollection) {
         const context = document.getElementById('shop-collection-context');
@@ -78,6 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (emptyState) emptyState.hidden = visibleCards.length > 0;
     }
+
+    window.ADISS.catalog = window.ADISS.catalog || {};
+    window.ADISS.catalog.refresh = () => {
+        cards = Array.from(grid.querySelectorAll('[data-product-card]'));
+        originalOrder = new Map(cards.map((card, index) => [card, index]));
+        render();
+    };
 
     filters.addEventListener('change', render);
     sortSelect.addEventListener('change', render);

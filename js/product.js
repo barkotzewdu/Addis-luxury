@@ -223,16 +223,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const params = new URLSearchParams(window.location.search);
-    const requestedId = (params.get('id') || '').toLowerCase();
-    const requested = Object.prototype.hasOwnProperty.call(PRODUCTS, requestedId) ? requestedId : 'heritage-t-shirt';
-    const PRODUCT = PRODUCTS[requested];
-    const heroImages = [
+    const rawProductId = params.get('id') || '';
+    const requestedId = rawProductId.toLowerCase();
+    let requested = Object.prototype.hasOwnProperty.call(PRODUCTS, requestedId) ? requestedId : 'heritage-t-shirt';
+    let PRODUCT = Object.assign({ id: requested }, PRODUCTS[requested]);
+    let heroImages = [
         { src: PRODUCT.editorialImage || PRODUCT.image, alt: 'ADISS editorial portrait.' },
         { src: 'images/lookbook-collection-01.jpg', alt: 'ADISS lookbook photograph.' },
         { src: 'images/lookbook-collection-02.jpg', alt: 'ADISS collection photograph.' }
     ];
 
     let selectedSize = PRODUCT.sizes.indexOf('M') !== -1 ? 'M' : PRODUCT.sizes[0];
+    let selectedVariantId = null;
+    let variantsBySize = {};
     let activeHeroImage = 0;
     let noteTimer = null;
 
@@ -427,6 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setSize(size) {
         selectedSize = size;
+        selectedVariantId = variantsBySize[size] || null;
         [$('.pdp-size__options'), document.getElementById('pdp-sticky-size')].filter(Boolean).forEach(group => {
             group.querySelectorAll('[data-size]').forEach(btn => {
                 btn.setAttribute('aria-checked', String(btn.getAttribute('data-size') === size));
@@ -479,6 +483,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
     }
 
+    async function loadApiRelated(productId) {
+        const grid = $('.pdp-related__grid');
+        if (!grid || !window.ADISS_API) return;
+        try {
+            const response = await window.ADISS_API.catalog.related(productId, { page: 0, size: 3 });
+            const related = window.ADISS_API.pageItems(response).map(unwrapResponse);
+            if (!related.length) return;
+            grid.innerHTML = related.map(item => {
+                const id = item.id || item.productId;
+                const title = item.name || item.title;
+                if (!id || !title) return '';
+                const image = item.imageUrl || item.image || (Array.isArray(item.images) && item.images[0] && (item.images[0].url || item.images[0])) || 'images/product-garment-01.jpg';
+                const price = Number(item.priceUSD !== undefined ? item.priceUSD : item.price);
+                const url = 'product-detail.html?id=' + encodeURIComponent(id);
+                return '<a class="pdp-related__item fade-in" href="' + url + '" aria-label="' + escapeHtml(title) + '">'
+                    + '<div class="pdp-figure pdp-figure--portrait pdp-figure--hover"><img src="' + escapeHtml(image) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async"></div>'
+                    + '<span class="pdp-related__idx">ADISS</span><h3 class="pdp-related__name">' + escapeHtml(title) + '</h3>'
+                    + '<span class="pdp-related__status">' + (item.available === false ? 'Coming Soon' : 'Available') + '</span>'
+                    + (Number.isFinite(price) ? '<span class="pdp-related__price" data-price-usd="' + price + '">' + formatUSD(price) + '</span>' : '')
+                    + '</a>';
+            }).filter(Boolean).join('');
+            if (window.ADISS && window.ADISS.currency) window.ADISS.currency.apply();
+        } catch (error) {
+            window.ADISS_API.showStatus($('.pdp-related'), 'Related pieces could not be loaded. ' + error.message, 'error');
+        }
+    }
+
     /* -------------------------------------------------------------------
        4. Add to Collection
        ------------------------------------------------------------------- */
@@ -496,7 +527,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!PRODUCT.available) return;
 
         const item = {
-            id: (requested || 'heritage-t-shirt') + '-' + selectedSize,
+            id: PRODUCT.id || requested || 'heritage-t-shirt',
+            productId: PRODUCT.id || requested || 'heritage-t-shirt',
+            variantId: selectedVariantId,
             title: PRODUCT.title,
             priceUSD: PRODUCT.priceUSD,
             size: selectedSize,
@@ -513,6 +546,90 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function unwrapResponse(response) {
+        let payload = response;
+        while (payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object') {
+            payload = payload.data;
+        }
+        return payload;
+    }
+
+    function applyApiProduct(raw, rawVariants) {
+        const product = unwrapResponse(raw);
+        if (!product || typeof product !== 'object') {
+            throw new window.ADISS_API.ApiError('The product response was empty.', 502, raw);
+        }
+        const productId = product.id || product.productId || rawProductId;
+        const name = product.name || product.title;
+        if (!productId || !name) {
+            throw new window.ADISS_API.ApiError('The product response is missing an ID or name. Check the ProductDTO contract.', 502, raw);
+        }
+
+        const category = product.categoryName || (product.category && (product.category.name || product.category)) || PRODUCT.category;
+        const image = product.imageUrl || product.image || (Array.isArray(product.images) && product.images[0] && (product.images[0].url || product.images[0])) || PRODUCT.image;
+        const price = Number(product.priceUSD !== undefined ? product.priceUSD : (product.price !== undefined ? product.price : PRODUCT.priceUSD));
+        PRODUCT = Object.assign({}, PRODUCT, {
+            id: String(productId),
+            title: name,
+            category: category,
+            priceUSD: Number.isFinite(price) ? price : PRODUCT.priceUSD,
+            image: image,
+            editorialImage: product.editorialImageUrl || product.editorialImage || image,
+            available: typeof product.available === 'boolean' ? product.available : PRODUCT.available,
+            alt: product.imageAlt || product.altText || PRODUCT.alt,
+            desc: product.description || product.desc || PRODUCT.desc
+        });
+        requested = String(productId);
+        variantsBySize = {};
+
+        if (rawVariants) {
+            const variants = window.ADISS_API.pageItems(rawVariants).map(unwrapResponse);
+            const availableVariants = variants.filter(variant => variant && variant.available !== false);
+            const sizes = availableVariants.map(variant => {
+                const size = variant.size || variant.label || variant.name;
+                if (size && (variant.id || variant.variantId)) variantsBySize[String(size)] = variant.id || variant.variantId;
+                return size;
+            }).filter(Boolean);
+            if (sizes.length) PRODUCT.sizes = sizes;
+        }
+
+        selectedSize = PRODUCT.sizes.indexOf(selectedSize) !== -1
+            ? selectedSize
+            : (PRODUCT.sizes.indexOf('M') !== -1 ? 'M' : PRODUCT.sizes[0]);
+        selectedVariantId = variantsBySize[selectedSize] || null;
+        heroImages = [
+            { src: PRODUCT.editorialImage || PRODUCT.image, alt: PRODUCT.alt || 'ADISS editorial portrait.' },
+            { src: 'images/lookbook-collection-01.jpg', alt: 'ADISS lookbook photograph.' },
+            { src: 'images/lookbook-collection-02.jpg', alt: 'ADISS collection photograph.' }
+        ];
+        hydrate();
+    }
+
+    async function loadApiProduct() {
+        if (!rawProductId || !window.ADISS_API) return;
+        const panel = document.querySelector('.pdp-hero__panel');
+        window.ADISS_API.showStatus(panel, 'Loading this piece from the ADISS collection…', 'loading');
+
+        try {
+            const product = await window.ADISS_API.catalog.product(rawProductId);
+            let variants = null;
+            let variantsError = null;
+            try {
+                variants = await window.ADISS_API.catalog.variants(rawProductId, { page: 0, size: 100 });
+            } catch (error) {
+                variantsError = error;
+            }
+            applyApiProduct(product, variants);
+            if (variantsError) {
+                window.ADISS_API.showStatus(panel, variantsError.message, 'error');
+            } else {
+                window.ADISS_API.showStatus(panel, '', '');
+            }
+            loadApiRelated(PRODUCT.id);
+        } catch (error) {
+            window.ADISS_API.showStatus(panel, 'Showing the saved product preview. ' + error.message, 'error');
+        }
+    }
     /* -------------------------------------------------------------------
        5. Quiet accordions (one open at a time)
        ------------------------------------------------------------------- */
@@ -643,4 +760,5 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stickyAddBtn) stickyAddBtn.addEventListener('click', addToCollection);
 
     bindLightbox();
+    loadApiProduct();
 });
