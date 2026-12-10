@@ -47,7 +47,7 @@
             title: 'The Empress Kemis Evening Gown',
             priceUSD: 2850,
             size: 'M',
-            image: 'images/product-garment-01.jpg',
+            image: 'images/campaign/piece-02.jpg',
             quantity: 1,
             category: "Women's Couture"
         },
@@ -56,19 +56,21 @@
             title: 'Arabian Nights Bespoke Tuxedo',
             priceUSD: 3400,
             size: '40R (Bespoke)',
-            image: 'images/product-garment-02.jpg',
+            image: 'images/campaign/piece-05.jpg',
             quantity: 1,
             category: "Men's Tailoring"
         }
     ];
 
     const SEARCH_CATALOG = [
-        { title: 'The Empress Kemis Evening Gown', category: "Women's Couture", priceUSD: 2850, url: 'product-detail.html', img: 'images/product-garment-01.jpg' },
-        { title: 'Arabian Nights Bespoke Tuxedo', category: "Men's Tailoring", priceUSD: 3400, url: 'product-detail.html', img: 'images/product-garment-02.jpg' },
-        { title: 'Shemma Weave Heritage Cape', category: 'Ethiopian Craft Line', priceUSD: 1650, url: 'shop.html', img: 'images/lookbook-collection-01.jpg' },
-        { title: 'Dubai Edition Silk Kimono', category: 'UAE Exclusive', priceUSD: 2200, url: 'shop.html', img: 'images/lookbook-collection-02.jpg' },
-        { title: 'Handwoven Habesha Silk Pocket Square', category: 'Accessories', priceUSD: 195, url: 'shop.html', img: 'images/lookbook-collection-01.jpg' },
-        { title: 'The Art of Ethiopian Handweaving', category: 'Journal', priceUSD: 0, url: 'blog.html#art-handweaving', img: 'images/founder-ethiopia.jpg' }
+        { title: 'The Empress Kemis Evening Gown', category: "Women's Couture", priceUSD: 2850, url: 'product-detail.html?id=empress-kemis-gown', img: 'images/campaign/piece-02.jpg' },
+        { title: 'Arabian Nights Bespoke Tuxedo', category: "Men's Tailoring", priceUSD: 3400, url: 'product-detail.html?id=arabian-nights-tuxedo', img: 'images/campaign/piece-05.jpg' },
+        { title: 'Highland Weave Silk Cape', category: 'Ethiopian Craft Line', priceUSD: 1650, url: 'product-detail.html?id=highland-weave-cape', img: 'images/campaign/piece-04.jpg' },
+        { title: 'Desert Bloom Silk Gown', category: 'UAE Limited Edition', priceUSD: 3100, url: 'product-detail.html?id=desert-bloom-gown', img: 'images/campaign/piece-06.jpg' },
+        { title: 'The Diplomat Executive Suit', category: "Men's Tailoring", priceUSD: 2450, url: 'product-detail.html?id=diplomat-executive-suit', img: 'images/campaign/piece-01.jpg' },
+        { title: 'Habesha Heritage Silk Scarf', category: 'Silk Accessories', priceUSD: 320, url: 'product-detail.html?id=habesha-heritage-scarf', img: 'images/campaign/textile.jpg' },
+        { title: 'The Nature of Presence', category: 'Journal', priceUSD: 0, url: 'blog.html#the-nature-of-presence', img: 'images/campaign/journal-figure.jpg' },
+        { title: 'Our Story', category: 'The House', priceUSD: 0, url: 'about.html', img: 'images/campaign/portrait-01.jpg' }
     ];
 
     /* =====================================================================
@@ -278,7 +280,7 @@
                     title: product.title,
                     priceUSD: product.priceUSD,
                     size: product.size || 'M',
-                    image: product.image || 'images/product-garment-01.jpg',
+                    image: product.image || 'images/campaign/piece-02.jpg',
                     quantity: product.quantity || 1,
                     category: product.category || 'Bespoke Line'
                 });

@@ -13,9 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'Heritage T-shirt',
             priceUSD: 160.66,
             category: 'The House',
-            image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1500&h=1900&q=80',
-            editorialImage: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: true,
+            image: 'images/campaign/piece-02.jpg',
             alt: 'Model wearing the ADISS Heritage T-shirt in aged ivory, photographed in warm directional light',
             desc: 'An archive-weight cotton tee in aged ivory, opened by hand along its seams and edges, then closed with a single chain and leather clasp at the right chest.',
             sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -46,8 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 2850,
             category: "Women's Couture",
             image: 'images/product-garment-01.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: true,
             alt: 'The Empress Kemis Evening Gown in warm ivory',
             desc: 'A floor-length evening gown in warm ivory, shaped with a considered bodice and a long, quiet line. Cut for presence rather than spectacle.',
             sizes: ['XS', 'S', 'M', 'L'],
@@ -76,8 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 3400,
             category: "Men's Tailoring",
             image: 'images/product-garment-02.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: true,
             alt: 'Arabian Nights Bespoke Tuxedo in midnight navy wool',
             desc: 'A midnight tuxedo with a clean lapel, a defined shoulder and a long, composed line. Tailored to be understood slowly.',
             sizes: ['38R', '40R', '42R', '44R'],
@@ -106,8 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 1650,
             category: 'Ethiopian Craft Line',
             image: 'images/product-garment-03.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: true,
             alt: 'Highland Weave Silk Cape in natural ivory',
             desc: 'A cape in handwoven silk, cut to fall with a soft, sculptural drape. A quiet layer with a deep sense of place.',
             sizes: ['One Size'],
@@ -136,8 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 3100,
             category: 'UAE Limited Edition',
             image: 'images/product-garment-04.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: false,
             alt: 'Desert Bloom Silk Gown in pale sand silk',
             desc: 'A floor-length silk gown in a pale desert tone, with a fluid line and a restrained, luminous surface.',
             sizes: ['XS', 'S', 'M', 'L'],
@@ -166,8 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 2450,
             category: "Men's Tailoring",
             image: 'images/product-garment-02.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: false,
             alt: 'The Diplomat Executive Suit in charcoal wool',
             desc: 'A single-breasted suit in deep charcoal, with a clean shoulder, a quiet lapel and a line built for long days.',
             sizes: ['38R', '40R', '42R', '44R'],
@@ -196,8 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
             priceUSD: 320,
             category: 'Silk Accessories',
             image: 'images/product-garment-03.jpg',
-            editorialImage: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1500&h=1900&q=80',
-            available: false,
             alt: 'Habesha Heritage Silk Scarf in natural ivory',
             desc: 'A silk scarf in natural ivory, finished with a quiet woven edge. A small piece with a long memory.',
             sizes: ['One Size'],
@@ -223,17 +209,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const params = new URLSearchParams(window.location.search);
-    const requestedId = (params.get('id') || '').toLowerCase();
-    const requested = Object.prototype.hasOwnProperty.call(PRODUCTS, requestedId) ? requestedId : 'heritage-t-shirt';
-    const PRODUCT = PRODUCTS[requested];
-    const heroImages = [
-        { src: PRODUCT.editorialImage || PRODUCT.image, alt: 'ADISS editorial portrait.' },
-        { src: 'images/lookbook-collection-01.jpg', alt: 'ADISS lookbook photograph.' },
-        { src: 'images/lookbook-collection-02.jpg', alt: 'ADISS collection photograph.' }
-    ];
+    const requested = (params.get('id') || '').toLowerCase();
+    const isCatalogProduct = Boolean(PRODUCTS[requested] && requested !== 'heritage-t-shirt');
+    const PRODUCT = PRODUCTS[requested] || PRODUCTS['heritage-t-shirt'];
 
     let selectedSize = PRODUCT.sizes.indexOf('M') !== -1 ? 'M' : PRODUCT.sizes[0];
-    let activeHeroImage = 0;
     let noteTimer = null;
 
     const $ = (selector) => document.querySelector(selector);
@@ -258,21 +238,25 @@ document.addEventListener('DOMContentLoaded', () => {
     function hydrate() {
         const heroImage = $('.pdp-hero__media img');
         if (heroImage) {
-            heroImage.src = heroImages[activeHeroImage].src;
-            heroImage.alt = heroImages[activeHeroImage].alt;
+            heroImage.src = PRODUCT.image;
+            heroImage.alt = PRODUCT.alt;
+        }
+
+        if (isCatalogProduct) {
+            document.querySelectorAll('.pdp-campaign, .pdp-construction, .pdp-craft, .pdp-heritage').forEach(section => section.remove());
+
+            const ideaImage = $('.pdp-idea__media img');
+            if (ideaImage) {
+                ideaImage.src = PRODUCT.image;
+                ideaImage.alt = PRODUCT.alt;
+            }
         }
 
         const indexEl = $('.pdp-hero__index');
         if (indexEl) indexEl.textContent = PRODUCT.index;
 
-        const categoryEl = $('#pdp-category');
-        if (categoryEl) categoryEl.textContent = PRODUCT.category;
-
         const titleEl = $('#pdp-title');
         if (titleEl) titleEl.textContent = PRODUCT.title;
-
-        const introEl = $('#pdp-hero-intro');
-        if (introEl) introEl.innerHTML = PRODUCT.ideaTitle;
 
         const priceEl = $('.pdp-hero__price');
         if (priceEl) {
@@ -282,20 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const descEl = $('.pdp-hero__desc');
         if (descEl) descEl.textContent = PRODUCT.desc;
-
-        const availability = $('#pdp-availability');
-        if (availability) availability.textContent = PRODUCT.available ? 'Available to order' : 'Coming soon';
-
-        const addButton = $('#pdp-add');
-        const stickyAddButton = $('#pdp-sticky-add');
-        [addButton, stickyAddButton].filter(Boolean).forEach(button => {
-            button.disabled = !PRODUCT.available;
-            const label = button.querySelector('span') || button;
-            label.textContent = PRODUCT.available ? 'Add to Cart' : 'Coming Soon';
-        });
-
-        const stickyBar = $('#pdp-sticky');
-        if (stickyBar) stickyBar.hidden = !PRODUCT.available;
 
         const stickyName = $('.pdp-sticky__name');
         if (stickyName) stickyName.textContent = PRODUCT.title;
@@ -309,34 +279,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const ideaTitle = $('.pdp-idea__text .pdp-display');
         if (ideaTitle) ideaTitle.innerHTML = PRODUCT.ideaTitle;
 
-        const ideaImage = $('.pdp-idea__media img');
-        if (ideaImage) {
-            ideaImage.src = PRODUCT.editorialImage || PRODUCT.image;
-            ideaImage.alt = 'ADISS editorial photograph.';
-        }
-
         const ideaBody = $('.pdp-idea__body');
         if (ideaBody) {
             ideaBody.innerHTML = PRODUCT.idea.map(paragraph => '<p>' + paragraph + '</p>').join('');
-        }
-
-        const editorialImage = $('#pdp-editorial-image');
-        if (editorialImage) {
-            editorialImage.src = PRODUCT.editorialImage || PRODUCT.image;
-            editorialImage.alt = 'ADISS editorial photograph.';
-        }
-
-        const craftsmanship = $('#pdp-editorial-craft');
-        if (craftsmanship) craftsmanship.innerHTML = PRODUCT.idea[0];
-
-        const editorialMaterials = $('#pdp-editorial-materials');
-        if (editorialMaterials) {
-            editorialMaterials.innerHTML = PRODUCT.materials.map(item => '<li>' + item + '</li>').join('');
-        }
-
-        const fit = $('#pdp-editorial-fit');
-        if (fit) {
-            fit.textContent = 'Available sizes: ' + PRODUCT.sizes.join(', ') + '. Garment measurements are not listed for this piece.';
         }
 
         const materials = $('#acc-materials ul');
@@ -351,7 +296,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderSizes();
         renderRelated();
-        renderHeroImage();
 
         document.title = PRODUCT.title + ' | ADISS';
 
@@ -365,50 +309,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (el) el.setAttribute('content', value);
         });
 
-        const productUrl = 'https://www.addisluxury.com/product-detail.html?id=' + encodeURIComponent(requested || 'heritage-t-shirt');
-        const canonical = document.querySelector('link[rel="canonical"]');
-        const ogUrl = $('meta[property="og:url"]');
-        if (canonical) canonical.href = productUrl;
-        if (ogUrl) ogUrl.content = productUrl;
-
-        const productSchema = $('#pdp-product-schema');
-        if (productSchema) {
-           const schema = JSON.parse(productSchema.textContent);
-           schema.name = PRODUCT.title;
-           schema.description = PRODUCT.desc;
-           schema.url = productUrl;
-           schema.offers.url = productUrl;
-           schema.offers.price = String(PRODUCT.priceUSD);
-           if (PRODUCT.available) {
-               schema.offers.availability = 'https://schema.org/InStock';
-           } else {
-               delete schema.offers.availability;
-           }
-           productSchema.textContent = JSON.stringify(schema);
-        }
-
         if (window.ADISS && window.ADISS.currency) window.ADISS.currency.apply();
     }
-
-    function renderHeroImage() {
-        const heroImage = $('.pdp-hero__media img');
-        const count = $('#pdp-gallery-count');
-        if (heroImage) {
-           heroImage.src = heroImages[activeHeroImage].src;
-           heroImage.alt = heroImages[activeHeroImage].alt;
-        }
-        if (count) {
-           count.textContent = String(activeHeroImage + 1).padStart(2, '0') + ' / ' + String(heroImages.length).padStart(2, '0');
-        }
-    }
-
-    $$('[data-gallery-step]').forEach(button => {
-        button.addEventListener('click', () => {
-           const direction = Number(button.getAttribute('data-gallery-step'));
-           activeHeroImage = (activeHeroImage + direction + heroImages.length) % heroImages.length;
-           renderHeroImage();
-        });
-    });
 
     /* -------------------------------------------------------------------
        2. Sizes - hero + sticky, kept in sync
@@ -468,12 +370,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return [
                 '<a class="pdp-related__item fade-in" href="product-detail.html?id=' + encodeURIComponent(key) + '" aria-label="' + escapeHtml(item.index + ' - ' + item.title) + '">',
                 '<div class="pdp-figure pdp-figure--portrait pdp-figure--hover">',
-                '<img src="' + escapeHtml(item.editorialImage || item.image) + '" alt="ADISS editorial photograph." loading="lazy" decoding="async">',
+                '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.alt) + '" loading="lazy" decoding="async">',
                 '</div>',
                 '<span class="pdp-related__idx">' + escapeHtml(item.index) + '</span>',
                 '<h3 class="pdp-related__name">' + escapeHtml(item.title) + '</h3>',
-                '<span class="pdp-related__status">' + (item.available ? 'Available' : 'Coming Soon') + '</span>',
-                item.available ? '<span class="pdp-related__price" data-price-usd="' + item.priceUSD + '">' + formatUSD(item.priceUSD) + '</span>' : '',
+                '<span class="pdp-related__price" data-price-usd="' + item.priceUSD + '">' + formatUSD(item.priceUSD) + '</span>',
                 '</a>'
             ].join('');
         }).join('');
@@ -493,21 +394,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function addToCollection() {
-        if (!PRODUCT.available) return;
-
         const item = {
             id: (requested || 'heritage-t-shirt') + '-' + selectedSize,
             title: PRODUCT.title,
             priceUSD: PRODUCT.priceUSD,
             size: selectedSize,
-            image: PRODUCT.editorialImage || PRODUCT.image,
+            image: PRODUCT.image,
             quantity: 1,
             category: PRODUCT.category
         };
 
         if (typeof window.addToBag === 'function') {
             window.addToBag(item);
-            flashNote('Added to your bag - size ' + selectedSize + '.');
+            flashNote('Added to your collection - size ' + selectedSize + '.');
         } else {
             flashNote('Size ' + selectedSize + ' reserved. Complete your order at checkout.');
         }
@@ -552,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ------------------------------------------------------------------- */
     const stickyBar = document.getElementById('pdp-sticky');
     const hero = document.querySelector('.pdp-hero');
-    const finalSection = document.querySelector('.pdp-related');
+    const finalSection = document.querySelector('.pdp-final');
     let heroPassed = false;
     let atEnd = false;
 
